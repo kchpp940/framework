@@ -1,0 +1,14 @@
+name,value
+simple,42
+decimal,3.14
+negative,-100
+thousand,"1,000"
+thousand_decimal,"1,234.56"
+negative_thousand,"-2,345.67"
+invalid_comma,"1,2"
+invalid_comma2,"12,3"
+empty,
+null_like,N/A
+boolean_true,true
+boolean_false,false
+date,2024-01-15

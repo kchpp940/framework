@@ -1,3 +1,5 @@
+import {autoType} from "./typeCoercion.js";
+
 export const aapl = () => csv(import.meta.resolve("npm:@observablehq/sample-datasets/aapl.csv"), true);
 export const alphabet = () => csv(import.meta.resolve("npm:@observablehq/sample-datasets/alphabet.csv"), true);
 export const cars = () => csv(import.meta.resolve("npm:@observablehq/sample-datasets/cars.csv"), true);
@@ -25,5 +27,5 @@ async function text(url) {
 
 async function csv(url, typed) {
   const [contents, d3] = await Promise.all([text(url), import("npm:d3-dsv")]);
-  return d3.csvParse(contents, typed && d3.autoType);
+  return d3.csvParse(contents, typed && autoType);
 }

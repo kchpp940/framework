@@ -1,0 +1,6 @@
+Date,Revenue,Units,Region,Code,Active,Empty
+2024-01-01,"1,234.56","1,000",North,100,true,
+2024-01-02,"2,345.67",200,South,"1,2",false,N/A
+2024-01-03,"999.99",150,East,1001,true,
+2024-01-04,"3,456.78","3,000",West,AB12,true,
+2024-01-05,"-1,234.50",-50,Central,999,false,
