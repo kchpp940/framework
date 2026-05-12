@@ -15,7 +15,6 @@ export {
   search,
   searchFilter,
   select,
-  table,
   text,
   email,
   tel,
@@ -32,6 +31,8 @@ export {
   formatAuto,
   formatNumber
 } from "@observablehq/inputs";
+
+export {table} from "./table.js";
 
 export const file = (options) => _file({...options, transform: localFile});
 

@@ -12,86 +12,6 @@ export function registerFile(name, info, base = location) {
   }
 }
 
-function applyColumns(data, columns) {
-  if (columns == null) return data;
-  if (!Array.isArray(data)) return data;
-  const columnSet = new Set(columns);
-  const result = data.map(function (row) {
-    if (Array.isArray(row)) return row;
-    const obj = {};
-    for (const key of columnSet) {
-      if (key in row) obj[key] = row[key];
-    }
-    return obj;
-  });
-  if (data.columns) {
-    result.columns = data.columns;
-  }
-  return result;
-}
-
-function trimTextByLines(text, limit) {
-  if (limit == null) return text;
-  const lines = text.split(/\r?\n/);
-  const trimmed = lines.slice(0, limit + 1);
-  return trimmed.join("\n");
-}
-
-function parseJsonArrayPreview(text, limit) {
-  if (limit == null) {
-    return JSON.parse(text);
-  }
-  let trimmed = "";
-  let arrayDepth = 0;
-  let objectDepth = 0;
-  let inString = false;
-  let escape = false;
-  let count = 0;
-  let started = false;
-  let i = 0;
-  while (i < text.length) {
-    const ch = text[i];
-    if (inString) {
-      if (escape) {
-        escape = false;
-      } else if (ch === "\\") {
-        escape = true;
-      } else if (ch === '"') {
-        inString = false;
-      }
-    } else {
-      if (ch === "[") {
-        arrayDepth++;
-        started = true;
-        trimmed += ch;
-        i++;
-        continue;
-      } else if (ch === "]") {
-        arrayDepth--;
-        trimmed += ch;
-        i++;
-        continue;
-      } else if (ch === "{") {
-        objectDepth++;
-      } else if (ch === "}") {
-        objectDepth--;
-      } else if (ch === '"') {
-        inString = true;
-      } else if (ch === "," && arrayDepth === 1 && objectDepth === 0) {
-        count++;
-        if (count >= limit) {
-          trimmed += "]";
-          return JSON.parse(trimmed);
-        }
-      }
-    }
-    if (started) trimmed += ch;
-    i++;
-  }
-  if (!trimmed.endsWith("]")) trimmed += "]";
-  return JSON.parse(trimmed);
-}
-
 export function FileAttachment(name, base = location) {
   if (new.target !== undefined) throw new TypeError("FileAttachment is not a constructor");
   let info;
@@ -128,62 +48,17 @@ export class AbstractFile {
       ? (await remote_fetch(this)).text()
       : new TextDecoder(encoding).decode(await this.arrayBuffer());
   }
-  async json({limit, proportion, columns} = {}) {
-    if (limit != null && proportion != null) {
-      throw new Error("limit and proportion cannot be used together");
-    }
-    const text = await this.text();
-    let data;
-    try {
-      if (limit != null) {
-        data = parseJsonArrayPreview(text, limit);
-      } else {
-        data = JSON.parse(text);
-      }
-    } catch {
-      data = JSON.parse(text);
-    }
-    data = applyColumns(data, columns);
-    if (proportion != null && Array.isArray(data)) {
-      const n = Math.floor(data.length * proportion);
-      data = data.slice(0, n);
-    }
-    return data;
+  async json() {
+    return (await remote_fetch(this)).json();
   }
   async stream() {
     return (await remote_fetch(this)).body;
   }
-  async dsv({delimiter = ",", array = false, typed = false, limit, proportion, columns} = {}) {
-    if (limit != null && proportion != null) {
-      throw new Error("limit and proportion cannot be used together");
-    }
-    let text = await this.text();
-    const [, d3] = await Promise.all([null, import("npm:d3-dsv")]);
+  async dsv({delimiter = ",", array = false, typed = false} = {}) {
+    const [text, d3] = await Promise.all([this.text(), import("npm:d3-dsv")]);
     const format = d3.dsvFormat(delimiter);
-    let trimmedText = text;
-    if (limit != null) {
-      trimmedText = trimTextByLines(text, limit);
-    }
     const parse = array ? format.parseRows : format.parse;
-    let data = parse(trimmedText, typed && d3.autoType);
-    const originalColumns = data.columns;
-    if (array && columns != null) {
-      const firstLine = text.split(/\r?\n/)[0] || "";
-      const header = firstLine ? format.parseRows(firstLine)[0] : [];
-      const columnIndices = columns.map((c) => header.indexOf(c)).filter((i) => i >= 0);
-      if (columnIndices.length > 0) {
-        data = data.map((row) => columnIndices.map((i) => row[i]));
-      }
-    } else {
-      data = applyColumns(data, columns);
-    }
-    if (proportion != null) {
-      const n = Math.floor(data.length * proportion);
-      data = data.slice(0, n);
-      if (originalColumns) data.columns = originalColumns;
-    }
-    if (originalColumns) data.columns = originalColumns;
-    return data;
+    return parse(text, typed && d3.autoType);
   }
   async csv(options) {
     return this.dsv({...options, delimiter: ","});
@@ -202,36 +77,20 @@ export class AbstractFile {
       i.src = url;
     });
   }
-  async arrow({limit, proportion, columns} = {}) {
+  async arrow() {
     const [Arrow, response] = await Promise.all([import("npm:apache-arrow"), remote_fetch(this)]);
-    let table = await Arrow.tableFromIPC(response);
-    if (columns != null) {
-      const columnSet = new Set(columns);
-      const schema = table.schema.select(columns.filter((c) => columnSet.has(c)));
-      table = table.select(schema.fields.map((f) => f.name));
-    }
-    if (limit != null && proportion != null) {
-      throw new Error("limit and proportion cannot be used together");
-    }
-    if (limit != null) {
-      table = table.slice(0, limit);
-    } else if (proportion != null) {
-      const n = Math.floor(table.numRows * proportion);
-      table = table.slice(0, n);
-    }
-    return table;
+    return Arrow.tableFromIPC(response);
   }
-  async arquero(options = {}) {
+  async arquero(options) {
     let request;
     let from;
-    const {limit, proportion, columns, ...remaining} = options;
     switch (this.mimeType) {
       case "application/json":
         request = this.text();
         from = "fromJSON";
         break;
       case "text/tab-separated-values":
-        if (remaining.delimiter === undefined) remaining.delimiter = "\t";
+        if (options?.delimiter === undefined) options = {...options, delimiter: "\t"};
       // fall through
       case "text/csv":
         request = this.text();
@@ -239,10 +98,10 @@ export class AbstractFile {
         break;
       default:
         if (/\.arrow$/i.test(this.name)) {
-          request = this.arrow({limit, proportion, columns});
+          request = this.arrow();
           from = "fromArrow";
         } else if (/\.parquet$/i.test(this.name)) {
-          request = this.parquet({limit, proportion, columns});
+          request = this.parquet();
           from = "fromArrow";
         } else {
           throw new Error(`unable to determine Arquero loader: ${this.name}`);
@@ -250,39 +109,11 @@ export class AbstractFile {
         break;
     }
     const [aq, body] = await Promise.all([import("npm:arquero"), request]);
-    let table = aq[from](body, remaining);
-    if (columns != null) {
-      table = table.select(columns);
-    }
-    if (limit != null && proportion != null) {
-      throw new Error("limit and proportion cannot be used together");
-    }
-    if (limit != null) {
-      table = table.slice(0, limit);
-    } else if (proportion != null) {
-      const n = Math.floor(table.numRows() * proportion);
-      table = table.slice(0, n);
-    }
-    return table;
+    return aq[from](body, options);
   }
-  async parquet({limit, proportion, columns} = {}) {
+  async parquet() {
     const [Arrow, Parquet, buffer] = await Promise.all([import("npm:apache-arrow"), import("npm:parquet-wasm").then(async (Parquet) => (await Parquet.default(import.meta.resolve("npm:parquet-wasm/esm/parquet_wasm_bg.wasm")), Parquet)), this.arrayBuffer()]); // prettier-ignore
-    let table = Arrow.tableFromIPC(Parquet.readParquet(new Uint8Array(buffer)).intoIPCStream());
-    if (columns != null) {
-      const columnSet = new Set(columns);
-      const schema = table.schema.select(columns.filter((c) => columnSet.has(c)));
-      table = table.select(schema.fields.map((f) => f.name));
-    }
-    if (limit != null && proportion != null) {
-      throw new Error("limit and proportion cannot be used together");
-    }
-    if (limit != null) {
-      table = table.slice(0, limit);
-    } else if (proportion != null) {
-      const n = Math.floor(table.numRows * proportion);
-      table = table.slice(0, n);
-    }
-    return table;
+    return Arrow.tableFromIPC(Parquet.readParquet(new Uint8Array(buffer)).intoIPCStream());
   }
   async sqlite() {
     const [{SQLiteDatabaseClient}, response] = await Promise.all([import("observablehq:stdlib/sqlite"), this.arrayBuffer()]); // prettier-ignore

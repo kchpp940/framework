@@ -51,6 +51,35 @@ selection // Try selecting rows above!
 
 The _required_ option determines the selection when no items are selected from the table: if it is true (default), the selection contains the full dataset; otherwise, the selection is empty. The _select_ option <a href="https://github.com/observablehq/framework/releases/tag/v1.10.0" class="observablehq-version-badge" data-version="^1.10.0" title="Added in 1.10.0"></a> disables user selection of rows, hiding the checkboxes in the first column.
 
+## Field Analysis
+
+Hovering over a column header reveals a small information icon (ⓘ). Clicking this icon opens a field analysis panel with:
+
+- **Inferred Type** - automatically detected data type (number, string, date, boolean, object)
+- **Missing Values** - count and percentage of null/undefined/NaN values
+- **Unique Values** - count of distinct values
+- **Top Values** - most frequent values with distribution bars
+- **Statistics** - min/max/mean/median/std dev for numeric fields, or length stats for strings
+- **Code Examples** - one-click copy for [Observable Plot](../lib/plot) and [Vega-Lite](../lib/vega-lite) visualization code
+
+```js echo
+Inputs.table(penguins, {
+  dataVariableName: "penguins" // Used in generated code examples
+})
+```
+
+The generated code is tailored to the field type:
+- **Numeric fields**: histograms (Plot) or binned bar charts (Vega-Lite)
+- **Categorical fields**: bar charts
+- **Date fields**: time series line charts
+- **Empty fields**: special handling message
+
+To disable field analysis:
+
+```js
+Inputs.table(data, {fieldAnalysis: false})
+```
+
 The table input assumes that all values in a given column are the same type, and chooses a suitable formatter based on the first non-null value in each column.
 
 - Numbers are formatted using [_number_.toLocaleString](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString);
@@ -179,8 +208,10 @@ The available table input options are:
 - _height_ - the fixed table height, if any
 - _maxHeight_ - the maximum table height, if any; defaults to (_rows_ + 1) \* 22 - 1
 - _layout_ - the [table layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout); defaults to fixed for ≤12 columns
-- _required_ - if true, the table’s value is all _data_ if no selection; defaults to true
-- _select_ <a href="https://github.com/observablehq/framework/releases/tag/v1.10.0" class="observablehq-version-badge" data-version="^1.10.0" title="Added in 1.10.0"></a> - if true, allows the user to modify the table’s value by selecting rows; defaults to true
+- _required_ - if true, the table's value is all _data_ if no selection; defaults to true
+- _select_ <a href="https://github.com/observablehq/framework/releases/tag/v1.10.0" class="observablehq-version-badge" data-version="^1.10.0" title="Added in 1.10.0"></a> - if true, allows the user to modify the table's value by selecting rows; defaults to true
 - _multiple_ - if true, allow multiple rows to be selected; defaults to true
+- _fieldAnalysis_ - if true, enables field analysis on column headers; defaults to true
+- _dataVariableName_ - the variable name used in generated Plot/Vega-Lite code examples; defaults to "data"
 
 If _width_ is _auto_, the table width will be based on the table contents; note that this may cause the table to resize as rows are lazily rendered.

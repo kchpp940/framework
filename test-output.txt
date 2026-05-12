@@ -1,0 +1,681 @@
+
+
+  dataHealthPanel 真实 DOM 初始化
+    面板初始化
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      1) 应该创建浮动按钮
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      2) 浮动按钮应该有徽章
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      3) 浮动按钮应该有 tooltip
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      4) 面板容器应该存在
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      5) 面板初始时应该是关闭的
+    徽章更新
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      6) 触发 data-health-updated 事件后应该更新面板统计
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      7) 数据清空后应该重置面板统计
+    面板统计
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      8) 面板应该显示总文件数统计
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      9) 面板应该显示警告计数
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      10) 面板应该显示错误计数
+    告警摘要
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      11) 有错误时徽章应该显示错误计数
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      12) 有警告时徽章应该显示警告计数
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      13) 没有告警时徽章应该隐藏
+    DOM 更新行为
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      14) 触发多次事件后 DOM 应该正确更新
+Error: Uncaught [SyntaxError: Unexpected token 'export']
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:91:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:278
+export {
+^^^^^^
+
+SyntaxError: Unexpected token 'export'
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      15) 清空数据后 DOM 应该恢复初始状态
+
+
+  0 passing (202ms)
+  15 failing
+
+  1) dataHealthPanel 真实 DOM 初始化
+       面板初始化
+         应该创建浮动按钮:
+     AssertionError [ERR_ASSERTION]: 应该创建浮动按钮
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:100:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  2) dataHealthPanel 真实 DOM 初始化
+       面板初始化
+         浮动按钮应该有徽章:
+     AssertionError [ERR_ASSERTION]: 应该有徽章元素
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:104:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  3) dataHealthPanel 真实 DOM 初始化
+       面板初始化
+         浮动按钮应该有 tooltip:
+     AssertionError [ERR_ASSERTION]: 应该有 title 属性
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:108:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  4) dataHealthPanel 真实 DOM 初始化
+       面板初始化
+         面板容器应该存在:
+     AssertionError [ERR_ASSERTION]: 应该创建面板容器
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:112:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  5) dataHealthPanel 真实 DOM 初始化
+       面板初始化
+         面板初始时应该是关闭的:
+     AssertionError [ERR_ASSERTION]: 面板应该存在
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:116:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  6) dataHealthPanel 真实 DOM 初始化
+       徽章更新
+         触发 data-health-updated 事件后应该更新面板统计:
+     AssertionError [ERR_ASSERTION]: 面板统计应该显示文件数量
+
+undefined !== '2'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:158:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  7) dataHealthPanel 真实 DOM 初始化
+       徽章更新
+         数据清空后应该重置面板统计:
+     AssertionError [ERR_ASSERTION]: 应该显示 1
+
+undefined !== '1'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:181:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  8) dataHealthPanel 真实 DOM 初始化
+       面板统计
+         面板应该显示总文件数统计:
+     AssertionError [ERR_ASSERTION]: 应该显示总文件数
+
+undefined !== '2'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:235:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  9) dataHealthPanel 真实 DOM 初始化
+       面板统计
+         面板应该显示警告计数:
+     AssertionError [ERR_ASSERTION]: 应该显示警告数量
+
+undefined !== '3'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:277:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  10) dataHealthPanel 真实 DOM 初始化
+       面板统计
+         面板应该显示错误计数:
+     AssertionError [ERR_ASSERTION]: 应该显示错误数量
+
+undefined !== '1'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:308:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  11) dataHealthPanel 真实 DOM 初始化
+       告警摘要
+         有错误时徽章应该显示错误计数:
+     AssertionError [ERR_ASSERTION]: 徽章应该显示
++ actual - expected
+
++ undefined
+- 'inline-flex'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:339:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  12) dataHealthPanel 真实 DOM 初始化
+       告警摘要
+         有警告时徽章应该显示警告计数:
+     AssertionError [ERR_ASSERTION]: 徽章应该显示
++ actual - expected
+
++ undefined
+- 'inline-flex'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:368:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  13) dataHealthPanel 真实 DOM 初始化
+       告警摘要
+         没有告警时徽章应该隐藏:
+     AssertionError [ERR_ASSERTION]: 徽章应该隐藏
++ actual - expected
+
++ undefined
+- 'none'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:397:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  14) dataHealthPanel 真实 DOM 初始化
+       DOM 更新行为
+         触发多次事件后 DOM 应该正确更新:
+     AssertionError [ERR_ASSERTION]: 第一次更新后应该是 1
+
+undefined !== '1'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:427:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  15) dataHealthPanel 真实 DOM 初始化
+       DOM 更新行为
+         清空数据后 DOM 应该恢复初始状态:
+     AssertionError [ERR_ASSERTION]: 应该显示 2 个文件
+
+undefined !== '2'
+
+      at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:493:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+
+

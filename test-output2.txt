@@ -1,0 +1,215 @@
+
+
+  dataHealthPanel 真实 DOM 初始化
+    面板初始化
+Error: Uncaught [SyntaxError: Cannot use import statement outside a module]
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:86:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:1
+import {dataHealth} from "observablehq:stdlib";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      1) 应该创建浮动按钮
+Error: Uncaught [SyntaxError: Cannot use import statement outside a module]
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:86:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:1
+import {dataHealth} from "observablehq:stdlib";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      2) 浮动按钮应该有徽章
+Error: Uncaught [SyntaxError: Cannot use import statement outside a module]
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:86:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:1
+import {dataHealth} from "observablehq:stdlib";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      3) 浮动按钮应该有 tooltip
+Error: Uncaught [SyntaxError: Cannot use import statement outside a module]
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:86:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:1
+import {dataHealth} from "observablehq:stdlib";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      4) 面板容器应该存在
+Error: Uncaught [SyntaxError: Cannot use import statement outside a module]
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:86:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:1
+import {dataHealth} from "observablehq:stdlib";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      5) 面板初始时应该是关闭的
+    徽章更新
+Error: Uncaught [SyntaxError: Cannot use import statement outside a module]
+    at reportException (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:240:7)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+    at HTMLHeadElementImpl._insert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+    at HTMLHeadElementImpl._preInsert (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+    at HTMLHeadElementImpl._append (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:864:17)
+    at HTMLHeadElementImpl.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:600:17)
+    at HTMLHeadElement.appendChild (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/generated/Node.js:411:60)
+    at Context.<anonymous> (file:///Users/pkcha/framework/test/build/test/client/dataHealthPanelDom-test.js:86:19)
+    at callFn (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/Users/pkcha/framework/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/Users/pkcha/framework/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:504:21) http://localhost:3000/:1
+import {dataHealth} from "observablehq:stdlib";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at processJavaScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:238:10)
+    at HTMLScriptElementImpl._innerEval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:173:5)
+    at /Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:114:12
+    at ResourceQueue.push (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)
+    at HTMLScriptElementImpl._fetchInternalScript (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:21)
+    at HTMLScriptElementImpl._eval (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:167:12)
+    at HTMLScriptElementImpl._attach (/Users/pkcha/framework/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:49:12)
+      6) 触发 data-health-updated 事件后应该更新面板统计
