@@ -16,6 +16,10 @@ export class Workbook {
     return new Workbook(workbook);
   }
   sheet(name, options) {
+    if (name == null) {
+      if (this.sheetNames.length === 0) throw new Error("No sheets found in workbook");
+      name = 0;
+    }
     const sname =
       typeof name === "number" ? this.sheetNames[name] : this.sheetNames.includes((name = `${name}`)) ? name : null;
     if (sname == null) throw new Error(`Sheet not found: ${name}`);
@@ -25,7 +29,22 @@ export class Workbook {
 }
 
 function extract(sheet, {range, headers} = {}) {
-  let [[c0, r0], [c1, r1]] = parseRange(range, sheet);
+  const {columnCount, rowCount} = sheet;
+  if (columnCount === 0 || rowCount === 0) {
+    const output = [];
+    output.columns = ["#"];
+    return output;
+  }
+  let [[c0, r0], [c1, r1]] = parseRange(range, {columnCount, rowCount});
+  c0 = Math.max(c0, 0);
+  r0 = Math.max(r0, 0);
+  c1 = Math.min(c1, columnCount - 1);
+  r1 = Math.min(r1, rowCount - 1);
+  if (c0 > c1 || r0 > r1) {
+    const output = [];
+    output.columns = ["#"];
+    return output;
+  }
   const headerRow = headers ? sheet._rows[r0++] : null;
   let names = new Set(["#"]);
   for (let n = c0; n <= c1; n++) {
@@ -40,23 +59,31 @@ function extract(sheet, {range, headers} = {}) {
   for (let r = r0; r <= r1; r++) {
     const row = (output[r - r0] = Object.create(null, {"#": {value: r + 1}}));
     const _row = sheet.getRow(r + 1);
-    if (_row.hasValues)
+    if (_row && _row.hasValues)
       for (let c = c0; c <= c1; c++) {
         const value = valueOf(_row.findCell(c + 1));
         if (value != null) row[names[c + 1]] = value;
       }
   }
 
-  output.columns = names.filter(() => true); // Filter sparse columns
+  output.columns = names.filter(() => true);
   return output;
 }
 
 function valueOf(cell) {
   if (!cell) return;
   const {value} = cell;
-  if (value && typeof value === "object" && !(value instanceof Date)) {
+  if (value == null) return value;
+  if (value instanceof Date) {
+    const ms = value.getTime();
+    if (Number.isNaN(ms)) return NaN;
+    return value;
+  }
+  if (typeof value === "object") {
     if (value.formula || value.sharedFormula) {
-      return value.result && value.result.error ? NaN : value.result;
+      if (value.result && value.result.error) return NaN;
+      if (value.result == null) return null;
+      return value.result;
     }
     if (value.richText) {
       return richText(value);
@@ -66,7 +93,11 @@ function valueOf(cell) {
       if (text.richText) text = richText(text);
       return value.hyperlink && value.hyperlink !== text ? `${value.hyperlink} ${text}` : text;
     }
-    return value;
+    if (Excel.ValueType && value.type === Excel.ValueType.Date) {
+      const ms = value.result?.getTime?.();
+      if (Number.isNaN(ms)) return NaN;
+      return value.result;
+    }
   }
   return value;
 }
@@ -85,8 +116,6 @@ function parseRange(specifier = ":", {columnCount, rowCount}) {
   ];
 }
 
-// Returns the default column name for a zero-based column index.
-// For example: 0 -> "A", 1 -> "B", 25 -> "Z", 26 -> "AA", 27 -> "AB".
 function toColumn(c) {
   let sc = "";
   c++;
@@ -96,8 +125,6 @@ function toColumn(c) {
   return sc;
 }
 
-// Returns the zero-based indexes from a cell reference.
-// For example: "A1" -> [0, 0], "B2" -> [1, 1], "AA10" -> [26, 9].
 function fromCellReference(s) {
   const [, sc, sr] = s.match(/^([A-Z]*)(\d*)$/);
   let c = 0;

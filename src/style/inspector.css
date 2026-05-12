@@ -191,33 +191,3 @@ observablehq-loading::before {
 .observablehq--error {
   color: var(--syntax-keyword);
 }
-
-.observablehq--lazy-inspector {
-  display: block;
-}
-
-.observablehq--data-summary {
-  font: var(--monospace-font);
-  overflow-x: auto;
-}
-
-.observablehq--summary-header {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 4px;
-  border-radius: 3px;
-  transition: background-color 0.15s;
-}
-
-.observablehq--summary-header:hover {
-  background-color: var(--theme-background-alt);
-}
-
-.observablehq--summary-label {
-  color: var(--syntax-constant);
-}
-
-.observablehq--summary-content {
-  border-left: 1px solid var(--theme-foreground-muted);
-  padding-left: 8px;
-}
