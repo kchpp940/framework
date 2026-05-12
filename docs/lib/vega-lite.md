@@ -10,6 +10,14 @@ import * as vegaLiteApi from "npm:vega-lite-api";
 const vl = vegaLiteApi.register(vega, vegaLite);
 ```
 
+## Theming
+
+Vega-Lite charts in Framework automatically respect the current [theme](../themes), including support for both light and dark color schemes. Axes, legends, tooltips, and other chart elements are styled using Framework's theme colors for a consistent appearance.
+
+When switching between light and dark themes, Vega-Lite charts will re-render automatically to apply the appropriate colors. The chart background is transparent by default, allowing it to blend seamlessly with the page background.
+
+## Basic Usage
+
 You can use the [Vega-Lite JavaScript API](https://vega.github.io/vega-lite-api/) to construct a chart:
 
 ```js echo
@@ -39,3 +47,29 @@ vl.render({
 ```
 
 <div class="tip">When loading data from a file as above, use <a href="../files"><code>FileAttachment</code></a> so that referenced files are included on <a href="../files#static-analysis">build</a>.</div>
+
+## Customization
+
+Framework automatically applies theme-appropriate colors to your Vega-Lite charts, but you can still customize individual aspects by providing your own configuration. Any configuration you provide in the `config` option will be merged with the theme defaults, with your customizations taking precedence.
+
+For example, to override specific colors while keeping other theme settings:
+
+```js echo
+vl.render({
+  spec: {
+    width: 640,
+    height: 400,
+    config: {
+      axis: {
+        grid: true
+      }
+    },
+    data: {url: "https://vega.github.io/vega-lite/data/cars.json"},
+    mark: "bar",
+    encoding: {
+      x: {field: "Cylinders"},
+      y: {aggregate: "count", title: "Number of cars"}
+    }
+  }
+})
+```

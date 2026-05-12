@@ -28,7 +28,6 @@ import type {LoaderResolver} from "./loader.js";
 import type {MarkdownCode, MarkdownPage} from "./markdown.js";
 import {populateNpmCache} from "./npm.js";
 import {isPathImport, resolvePath} from "./path.js";
-import {diffTables, normalizeTableSource} from "./tableDiff.js";
 import {renderModule, renderPage} from "./render.js";
 import type {Resolvers} from "./resolvers.js";
 import {getResolvers} from "./resolvers.js";
@@ -374,7 +373,7 @@ function handleWatch(socket: WebSocket, req: IncomingMessage, configPromise: Pro
         html = getHtml(page, resolvers);
         code = getCode(page, resolvers);
         files = getFiles(resolvers);
-        tables = getTables(page, path);
+        tables = getTables(page);
         stylesheets = Array.from(resolvers.stylesheets, resolvers.resolveStylesheet);
         send({
           type: "update",
@@ -408,7 +407,7 @@ function handleWatch(socket: WebSocket, req: IncomingMessage, configPromise: Pro
     html = getHtml(page, resolvers);
     code = getCode(page, resolvers);
     files = getFiles(resolvers);
-    tables = getTables(page, path);
+    tables = getTables(page);
     stylesheets = Array.from(resolvers.stylesheets, resolvers.resolveStylesheet);
     attachmentWatcher = await loaders.watchFiles(path, getWatchFiles(resolvers), () => watcher("change"));
     loaderWatcher = loaders.watchPage(path, (event) => watcher(event));
@@ -491,12 +490,8 @@ function getFiles({files, resolveFile}: Resolvers): Map<string, string> {
   return new Map(Array.from(files, (f) => [f, resolveFile(f)]));
 }
 
-function getTables({data}: MarkdownPage, path: string): Map<string, string> {
-  const tables = new Map<string, string>();
-  for (const [name, source] of Object.entries(data.sql ?? {})) {
-    tables.set(name, normalizeTableSource(path, String(source)));
-  }
-  return tables;
+function getTables({data}: MarkdownPage): Map<string, string> {
+  return new Map(Object.entries(data.sql ?? {}));
 }
 
 type CodePatch = {removed: string[]; added: string[]};
@@ -547,6 +542,32 @@ function diffFiles(
 
 function getInfoResolver(loaders: LoaderResolver, path: string): (name: string) => FileInfo | undefined {
   return (name) => loaders.getSourceInfo(resolvePath(path, name));
+}
+
+type TableDeclaration = {name: string; path: string};
+type TablePatch = {removed: string[]; added: TableDeclaration[]};
+
+function diffTables(
+  oldTables: Map<string, string>,
+  newTables: Map<string, string>,
+  oldFiles: Map<string, string>,
+  newFiles: Map<string, string>
+): TablePatch {
+  const patch: TablePatch = {removed: [], added: []};
+  for (const [name, path] of oldTables) {
+    if (newTables.get(name) !== path) {
+      patch.removed.push(name);
+    }
+  }
+  for (const [name, path] of newTables) {
+    if (oldTables.get(name) !== path) {
+      patch.added.push({name, path});
+    } else if (newFiles.get(path) !== oldFiles.get(path)) {
+      patch.removed.push(name);
+      patch.added.push({name, path});
+    }
+  }
+  return patch;
 }
 
 function diffHtml(oldHtml: HtmlPart[], newHtml: HtmlPart[]): RedactedPatch<HtmlPart> {
