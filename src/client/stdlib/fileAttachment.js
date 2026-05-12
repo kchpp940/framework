@@ -1,5 +1,3 @@
-import {autoType} from "./typeCoercion.js";
-
 const files = new Map();
 
 export function registerFile(name, info, base = location) {
@@ -60,7 +58,7 @@ export class AbstractFile {
     const [text, d3] = await Promise.all([this.text(), import("npm:d3-dsv")]);
     const format = d3.dsvFormat(delimiter);
     const parse = array ? format.parseRows : format.parse;
-    return parse(text, typed && autoType);
+    return parse(text, typed && d3.autoType);
   }
   async csv(options) {
     return this.dsv({...options, delimiter: ","});
