@@ -1,6 +1,0 @@
-[
-  {"name": "Alice", "age": 30, "city": "New York"},
-  {"name": "Bob", "age": null, "city": "London"},
-  {"name": "Charlie", "age": 35, "city": null},
-  {"name": "David", "age": null, "city": null}
-]

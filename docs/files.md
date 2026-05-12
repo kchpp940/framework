@@ -247,3 +247,129 @@ On build, any files referenced by `FileAttachment` will automatically be copied 
 [Imported local modules](./imports#local-imports) can use `FileAttachment`, too. In this case, the path to the file is _relative to the importing module_ in the same fashion as `import`; this is accomplished by resolving relative paths at runtime with [`import.meta.url`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta).
 
 Some additional assets are automatically promoted to file attachments and copied to `_file`. For example, if you have a `<link rel="stylesheet" href="style.css">` declared statically in a Markdown page, the `style.css` file will be copied to `_file`, too (and the file name given a content hash). The HTML elements eligible for file attachments are `audio`, `img`, `link`, `picture`, and `video`.
+
+## Sampling large datasets
+
+When working with large files, you often want to preview a subset of the data first. Many `FileAttachment` methods support data sampling options to help you avoid loading entire datasets into memory unnecessarily.
+
+The following methods support sampling:
+
+| method                       | supports sampling
+| -                            | -
+| `file.json`                  | ✓
+| `file.csv`, `file.tsv`, `file.dsv` | ✓
+| `file.arrow`                 | ✓
+| `file.parquet`               | ✓
+| `file.arquero`               | ✓
+
+### Sampling capabilities by format
+
+Different formats have different capabilities for efficient sampling. Here's how each format handles the sampling options:
+
+| format   | `limit` (row truncation) | `proportion` (percentage) | `columns` (field filter)
+| -        | -                        | -                         | -
+| **CSV/TSV** | Early truncation (before parsing) — reads only first N rows | Full read required — needs total row count | Filtered after parsing
+| **JSON** (array) | Early partial parsing — stops after N elements | Full read required — needs total count | Filtered after parsing
+| **Arrow** | Full IPC read, then slice — Arrow loads entire buffer | Full IPC read, then slice | Selective column load via schema
+| **Parquet** | Full read, then slice — parquet-wasm loads entire file | Full read, then slice | Selective column load via schema
+| **Arquero** (CSV/JSON) | Delegates to underlying format | Delegates to underlying format | Selective column load
+| **Arquero** (Arrow/Parquet) | Delegates to arrow/parquet | Delegates to arrow/parquet | Delegates to arrow/parquet
+
+> **Key insight**: For maximum efficiency with very large files (>100MB):
+> - **Use `limit` instead of `proportion`** when possible — it enables early truncation for CSV/JSON
+> - **Use `columns` with Arrow/Parquet** — these formats support columnar storage and can load only needed fields
+> - **Consider DuckDB** for truly large datasets — it supports lazy evaluation and query pushdown
+
+### Common sampling options
+
+All the methods above accept these options:
+
+| option         | type   | description
+| -              | -      | -
+| `limit`        | number | The maximum number of rows to return (cannot be used with `proportion`). For CSV/JSON, this enables early parsing truncation.
+| `proportion`   | number | A value between 0 and 1 representing the fraction of rows to return (cannot be used with `limit`). Note: this requires reading the entire file to determine total row count.
+| `columns`      | array  | A list of column names to keep (field whitelist). For Arrow/Parquet, this enables selective column loading.
+
+### Recommended workflow
+
+Follow these best practices when working with large datasets:
+
+**1. Start with a small preview**
+
+```js run=false
+// Load first 1000 rows to inspect structure
+const preview = FileAttachment("data.parquet").parquet({limit: 1000});
+```
+
+**2. Identify needed columns**
+
+```js run=false
+// For Arrow/Parquet, check the schema
+preview.schema.fields;
+
+// For CSV, check the columns property
+preview.columns;
+```
+
+**3. Load only what you need**
+
+```js run=false
+// Load just the columns you'll use
+const data = FileAttachment("data.parquet").parquet({
+  columns: ["timestamp", "value", "category"]
+});
+```
+
+**4. Consider DuckDB for very large Parquet files**
+
+For files larger than ~100MB, [DuckDB](./lib/duckdb) is often more efficient because it supports lazy evaluation and can push down filters:
+
+```js run=false
+import {DuckDBClient} from "observablehq:stdlib";
+
+const db = await DuckDBClient.of({
+  data: FileAttachment("large-data.parquet")
+});
+
+// Query only what you need
+const results = await db.query(`
+  SELECT category, AVG(value) as avg_value
+  FROM data
+  WHERE timestamp >= '2023-01-01'
+  GROUP BY category
+`);
+```
+
+### Examples
+
+Preview CSV data:
+
+```js run=false
+const csvPreview = FileAttachment("data.csv").csv({
+  typed: true,
+  limit: 1000,
+  columns: ["date", "value"]
+});
+```
+
+Load a sample of Arrow data:
+
+```js run=false
+const arrowSample = FileAttachment("data.arrow").arrow({
+  proportion: 0.1,  // 10% of rows
+  columns: ["id", "name", "score"]
+});
+```
+
+Load Arquero with sampling:
+
+```js run=false
+const aqTable = FileAttachment("data.csv").arquero({
+  limit: 10000,
+  typed: true
+});
+```
+
+> **Important**: `limit` and `proportion` are mutually exclusive. Use one or the other, not both.
+
+For CSV-specific examples, see the [CSV documentation](./lib/csv#sampling-large-files).

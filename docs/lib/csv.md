@@ -63,3 +63,61 @@ If your file does not have such a header line, set the **array** option to true 
 ```js echo
 FileAttachment("gistemp.csv").csv({array: true, typed: true})
 ```
+
+## Sampling large files
+
+When working with large CSV files, you can use the following options to load only a subset of the data:
+
+| option       | type   | description                                                                 | performance
+| -            | -      | -                                                                           | -
+| `limit`      | number | The maximum number of rows to return.                                       | **Fast** — truncates before parsing
+| `proportion` | number | A value between 0 and 1 representing the proportion of rows to return.       | **Slower** — reads entire file
+| `columns`    | array  | A list of column names to keep (field whitelist).                            | Moderate — filters after parsing
+
+### Preview by row count (most efficient)
+
+Use the `limit` option to read only the first N rows. This is the most efficient option because it **truncates the text before parsing**:
+
+```js run=false
+// Load only the first 1000 rows
+const preview = FileAttachment("large-data.csv").csv({limit: 1000, typed: true});
+```
+
+### Preview by proportion
+
+Use the `proportion` option to load a percentage of the file. Note that this **requires reading the entire file** to determine the total row count:
+
+```js run=false
+// Load 10% of the data (requires full read)
+const sample = FileAttachment("large-data.csv").csv({proportion: 0.1, typed: true});
+```
+
+### Select specific columns
+
+Use the `columns` option to load only the fields you need. The full file is still read, but the resulting objects only contain the specified columns:
+
+```js run=false
+// Load only date and value columns
+const subset = FileAttachment("timeseries.csv").csv({
+  typed: true,
+  columns: ["date", "value"]
+});
+```
+
+### Combine sampling options
+
+You can combine `columns` with `limit` for maximum efficiency:
+
+```js run=false
+// Load first 500 rows with only date and value columns (truncates before parsing)
+const subset = FileAttachment("timeseries.csv").csv({
+  typed: true,
+  columns: ["date", "value"],
+  limit: 500
+});
+```
+
+> **Important**: 
+> - You cannot use both `limit` and `proportion` together. Choose one or the other.
+> - For very large files (>100MB), prefer `limit` over `proportion` for faster previews.
+> - The `columns` property on the returned array always contains the full list of columns from the header, even when filtering with the `columns` option.

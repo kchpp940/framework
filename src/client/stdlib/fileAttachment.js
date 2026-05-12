@@ -1,22 +1,95 @@
 const files = new Map();
 
-export const dataHealth = new Map();
-
 export function registerFile(name, info, base = location) {
   const href = new URL(name, base).href;
   if (info == null) {
-    const existingFile = files.get(href);
     files.delete(href);
-    dataHealth.delete(href);
-    if (existingFile && existingFile.href) {
-      dataHealth.delete(existingFile.href);
-    }
   } else {
     const {path, mimeType, lastModified, size} = info;
     const file = new FileAttachmentImpl(new URL(path, base).href, name.split("/").pop(), mimeType, lastModified, size);
     files.set(href, file);
     return file;
   }
+}
+
+function applyColumns(data, columns) {
+  if (columns == null) return data;
+  if (!Array.isArray(data)) return data;
+  const columnSet = new Set(columns);
+  const result = data.map(function (row) {
+    if (Array.isArray(row)) return row;
+    const obj = {};
+    for (const key of columnSet) {
+      if (key in row) obj[key] = row[key];
+    }
+    return obj;
+  });
+  if (data.columns) {
+    result.columns = data.columns;
+  }
+  return result;
+}
+
+function trimTextByLines(text, limit) {
+  if (limit == null) return text;
+  const lines = text.split(/\r?\n/);
+  const trimmed = lines.slice(0, limit + 1);
+  return trimmed.join("\n");
+}
+
+function parseJsonArrayPreview(text, limit) {
+  if (limit == null) {
+    return JSON.parse(text);
+  }
+  let trimmed = "";
+  let arrayDepth = 0;
+  let objectDepth = 0;
+  let inString = false;
+  let escape = false;
+  let count = 0;
+  let started = false;
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (inString) {
+      if (escape) {
+        escape = false;
+      } else if (ch === "\\") {
+        escape = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+    } else {
+      if (ch === "[") {
+        arrayDepth++;
+        started = true;
+        trimmed += ch;
+        i++;
+        continue;
+      } else if (ch === "]") {
+        arrayDepth--;
+        trimmed += ch;
+        i++;
+        continue;
+      } else if (ch === "{") {
+        objectDepth++;
+      } else if (ch === "}") {
+        objectDepth--;
+      } else if (ch === '"') {
+        inString = true;
+      } else if (ch === "," && arrayDepth === 1 && objectDepth === 0) {
+        count++;
+        if (count >= limit) {
+          trimmed += "]";
+          return JSON.parse(trimmed);
+        }
+      }
+    }
+    if (started) trimmed += ch;
+    i++;
+  }
+  if (!trimmed.endsWith("]")) trimmed += "]";
+  return JSON.parse(trimmed);
 }
 
 export function FileAttachment(name, base = location) {
@@ -33,73 +106,6 @@ async function remote_fetch(file) {
   const response = await fetch(await file.url());
   if (!response.ok) throw new Error(`Unable to load file: ${file.name}`);
   return response;
-}
-
-function updateHealth(file, data) {
-  const href = file.href || file.name;
-  const existing = dataHealth.get(href) || {};
-  dataHealth.set(href, {...existing, ...data});
-  if (typeof window !== "undefined" && window.dispatchEvent) {
-    window.dispatchEvent(new CustomEvent("data-health-updated", {detail: {href, data: dataHealth.get(href)}}));
-  }
-}
-
-function analyzeDataHealth(data) {
-  const warnings = [];
-  const fields = new Set();
-  let rowCount = 0;
-  let nullCount = 0;
-  let duplicateFields = false;
-
-  if (Array.isArray(data)) {
-    rowCount = data.length;
-    if (data.length > 0 && typeof data[0] === "object") {
-      const fieldCounts = new Map();
-      for (const row of data) {
-        for (const [key, value] of Object.entries(row)) {
-          if (key === "#") continue;
-          fields.add(key);
-          fieldCounts.set(key, (fieldCounts.get(key) || 0) + 1);
-          if (value === null || value === undefined || value === "") nullCount++;
-        }
-      }
-      for (const [key, count] of fieldCounts) {
-        if (count !== data.length) warnings.push(`字段 "${key}" 存在 ${data.length - count} 个缺失值`);
-      }
-    }
-  } else if (data && typeof data === "object" && data.columns) {
-    rowCount = data.length;
-    for (const col of data.columns) {
-      if (fields.has(col)) duplicateFields = true;
-      fields.add(col);
-    }
-    if (duplicateFields) warnings.push("检测到重复列名");
-    for (const row of data) {
-      for (const key of data.columns) {
-        if (key === "#") continue;
-        if (row[key] === null || row[key] === undefined || row[key] === "") nullCount++;
-      }
-    }
-  } else if (data && typeof data === "object" && data.numRows) {
-    rowCount = data.numRows;
-    if (data.schema) {
-      for (const field of data.schema.fields) {
-        fields.add(field.name);
-      }
-    }
-  }
-
-  if (rowCount === 0) warnings.push("数据集为空");
-  if (nullCount > 0) warnings.push(`共检测到 ${nullCount} 个空值`);
-  if (fields.size === 0) warnings.push("未检测到字段");
-
-  return {
-    rowCount,
-    fieldCount: fields.size,
-    fields: Array.from(fields),
-    warnings,
-    nullCount
-  };
 }
 
 export class AbstractFile {
@@ -122,70 +128,62 @@ export class AbstractFile {
       ? (await remote_fetch(this)).text()
       : new TextDecoder(encoding).decode(await this.arrayBuffer());
   }
-  async json() {
-    const start = performance.now();
-    try {
-      const data = await (await remote_fetch(this)).json();
-      const parseTime = performance.now() - start;
-      const health = analyzeDataHealth(data);
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "json",
-        parseTime,
-        ...health
-      });
-      return data;
-    } catch (error) {
-      const parseTime = performance.now() - start;
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "json",
-        parseTime,
-        error: error.message,
-        warnings: ["解析失败: " + error.message]
-      });
-      throw error;
+  async json({limit, proportion, columns} = {}) {
+    if (limit != null && proportion != null) {
+      throw new Error("limit and proportion cannot be used together");
     }
+    const text = await this.text();
+    let data;
+    try {
+      if (limit != null) {
+        data = parseJsonArrayPreview(text, limit);
+      } else {
+        data = JSON.parse(text);
+      }
+    } catch {
+      data = JSON.parse(text);
+    }
+    data = applyColumns(data, columns);
+    if (proportion != null && Array.isArray(data)) {
+      const n = Math.floor(data.length * proportion);
+      data = data.slice(0, n);
+    }
+    return data;
   }
   async stream() {
     return (await remote_fetch(this)).body;
   }
-  async dsv({delimiter = ",", array = false, typed = false} = {}) {
-    const start = performance.now();
-    const type = delimiter === "," ? "csv" : delimiter === "\t" ? "tsv" : "dsv";
-    try {
-      const [text, d3] = await Promise.all([this.text(), import("npm:d3-dsv")]);
-      const format = d3.dsvFormat(delimiter);
-      const parse = array ? format.parseRows : format.parse;
-      const data = parse(text, typed && d3.autoType);
-      const parseTime = performance.now() - start;
-      const health = analyzeDataHealth(data);
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type,
-        parseTime,
-        ...health
-      });
-      return data;
-    } catch (error) {
-      const parseTime = performance.now() - start;
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type,
-        parseTime,
-        error: error.message,
-        warnings: ["解析失败: " + error.message]
-      });
-      throw error;
+  async dsv({delimiter = ",", array = false, typed = false, limit, proportion, columns} = {}) {
+    if (limit != null && proportion != null) {
+      throw new Error("limit and proportion cannot be used together");
     }
+    let text = await this.text();
+    const [, d3] = await Promise.all([null, import("npm:d3-dsv")]);
+    const format = d3.dsvFormat(delimiter);
+    let trimmedText = text;
+    if (limit != null) {
+      trimmedText = trimTextByLines(text, limit);
+    }
+    const parse = array ? format.parseRows : format.parse;
+    let data = parse(trimmedText, typed && d3.autoType);
+    const originalColumns = data.columns;
+    if (array && columns != null) {
+      const firstLine = text.split(/\r?\n/)[0] || "";
+      const header = firstLine ? format.parseRows(firstLine)[0] : [];
+      const columnIndices = columns.map((c) => header.indexOf(c)).filter((i) => i >= 0);
+      if (columnIndices.length > 0) {
+        data = data.map((row) => columnIndices.map((i) => row[i]));
+      }
+    } else {
+      data = applyColumns(data, columns);
+    }
+    if (proportion != null) {
+      const n = Math.floor(data.length * proportion);
+      data = data.slice(0, n);
+      if (originalColumns) data.columns = originalColumns;
+    }
+    if (originalColumns) data.columns = originalColumns;
+    return data;
   }
   async csv(options) {
     return this.dsv({...options, delimiter: ","});
@@ -204,132 +202,87 @@ export class AbstractFile {
       i.src = url;
     });
   }
-  async arrow() {
-    const start = performance.now();
-    try {
-      const [Arrow, response] = await Promise.all([import("npm:apache-arrow"), remote_fetch(this)]);
-      const data = Arrow.tableFromIPC(response);
-      const parseTime = performance.now() - start;
-      const health = analyzeDataHealth(data);
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "arrow",
-        parseTime,
-        ...health
-      });
-      return data;
-    } catch (error) {
-      const parseTime = performance.now() - start;
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "arrow",
-        parseTime,
-        error: error.message,
-        warnings: ["解析失败: " + error.message]
-      });
-      throw error;
+  async arrow({limit, proportion, columns} = {}) {
+    const [Arrow, response] = await Promise.all([import("npm:apache-arrow"), remote_fetch(this)]);
+    let table = await Arrow.tableFromIPC(response);
+    if (columns != null) {
+      const columnSet = new Set(columns);
+      const schema = table.schema.select(columns.filter((c) => columnSet.has(c)));
+      table = table.select(schema.fields.map((f) => f.name));
     }
+    if (limit != null && proportion != null) {
+      throw new Error("limit and proportion cannot be used together");
+    }
+    if (limit != null) {
+      table = table.slice(0, limit);
+    } else if (proportion != null) {
+      const n = Math.floor(table.numRows * proportion);
+      table = table.slice(0, n);
+    }
+    return table;
   }
-  async arquero(options) {
+  async arquero(options = {}) {
     let request;
     let from;
-    let sourceType;
+    const {limit, proportion, columns, ...remaining} = options;
     switch (this.mimeType) {
       case "application/json":
         request = this.text();
         from = "fromJSON";
-        sourceType = "json";
         break;
       case "text/tab-separated-values":
-        if (options?.delimiter === undefined) options = {...options, delimiter: "\t"};
+        if (remaining.delimiter === undefined) remaining.delimiter = "\t";
       // fall through
       case "text/csv":
         request = this.text();
         from = "fromCSV";
-        sourceType = "csv";
         break;
       default:
         if (/\.arrow$/i.test(this.name)) {
-          request = this.arrow();
+          request = this.arrow({limit, proportion, columns});
           from = "fromArrow";
-          sourceType = "arrow";
         } else if (/\.parquet$/i.test(this.name)) {
-          request = this.parquet();
+          request = this.parquet({limit, proportion, columns});
           from = "fromArrow";
-          sourceType = "parquet";
         } else {
           throw new Error(`unable to determine Arquero loader: ${this.name}`);
         }
         break;
     }
-    const start = performance.now();
-    try {
-      const [aq, body] = await Promise.all([import("npm:arquero"), request]);
-      const data = aq[from](body, options);
-      const parseTime = performance.now() - start;
-      const warnings = [];
-      const fields = data.columnNames ? data.columnNames() : [];
-      const rowCount = data.numRows ? data.numRows() : 0;
-      if (rowCount === 0) warnings.push("数据集为空");
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "arquero-" + sourceType,
-        parseTime,
-        rowCount,
-        fieldCount: fields.length,
-        fields,
-        warnings
-      });
-      return data;
-    } catch (error) {
-      const parseTime = performance.now() - start;
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "arquero",
-        parseTime,
-        error: error.message,
-        warnings: ["解析失败: " + error.message]
-      });
-      throw error;
+    const [aq, body] = await Promise.all([import("npm:arquero"), request]);
+    let table = aq[from](body, remaining);
+    if (columns != null) {
+      table = table.select(columns);
     }
+    if (limit != null && proportion != null) {
+      throw new Error("limit and proportion cannot be used together");
+    }
+    if (limit != null) {
+      table = table.slice(0, limit);
+    } else if (proportion != null) {
+      const n = Math.floor(table.numRows() * proportion);
+      table = table.slice(0, n);
+    }
+    return table;
   }
-  async parquet() {
-    const start = performance.now();
-    try {
-      const [Arrow, Parquet, buffer] = await Promise.all([import("npm:apache-arrow"), import("npm:parquet-wasm").then(async (Parquet) => (await Parquet.default(import.meta.resolve("npm:parquet-wasm/esm/parquet_wasm_bg.wasm")), Parquet)), this.arrayBuffer()]); // prettier-ignore
-      const data = Arrow.tableFromIPC(Parquet.readParquet(new Uint8Array(buffer)).intoIPCStream());
-      const parseTime = performance.now() - start;
-      const health = analyzeDataHealth(data);
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "parquet",
-        parseTime,
-        ...health
-      });
-      return data;
-    } catch (error) {
-      const parseTime = performance.now() - start;
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "parquet",
-        parseTime,
-        error: error.message,
-        warnings: ["解析失败: " + error.message]
-      });
-      throw error;
+  async parquet({limit, proportion, columns} = {}) {
+    const [Arrow, Parquet, buffer] = await Promise.all([import("npm:apache-arrow"), import("npm:parquet-wasm").then(async (Parquet) => (await Parquet.default(import.meta.resolve("npm:parquet-wasm/esm/parquet_wasm_bg.wasm")), Parquet)), this.arrayBuffer()]); // prettier-ignore
+    let table = Arrow.tableFromIPC(Parquet.readParquet(new Uint8Array(buffer)).intoIPCStream());
+    if (columns != null) {
+      const columnSet = new Set(columns);
+      const schema = table.schema.select(columns.filter((c) => columnSet.has(c)));
+      table = table.select(schema.fields.map((f) => f.name));
     }
+    if (limit != null && proportion != null) {
+      throw new Error("limit and proportion cannot be used together");
+    }
+    if (limit != null) {
+      table = table.slice(0, limit);
+    } else if (proportion != null) {
+      const n = Math.floor(table.numRows * proportion);
+      table = table.slice(0, n);
+    }
+    return table;
   }
   async sqlite() {
     const [{SQLiteDatabaseClient}, response] = await Promise.all([import("observablehq:stdlib/sqlite"), this.arrayBuffer()]); // prettier-ignore
@@ -346,53 +299,8 @@ export class AbstractFile {
     return this.xml("text/html");
   }
   async xlsx() {
-    const start = performance.now();
-    try {
-      const [{Workbook}, buffer] = await Promise.all([import("observablehq:stdlib/xlsx"), this.arrayBuffer()]);
-      const workbook = await Workbook.load(buffer);
-      const parseTime = performance.now() - start;
-      const warnings = [];
-      const fields = new Set();
-      let totalRows = 0;
-      for (const name of workbook.sheetNames) {
-        try {
-          const sheet = workbook.sheet(name);
-          totalRows += sheet.length;
-          if (sheet.columns) {
-            for (const col of sheet.columns) {
-              fields.add(name + "." + col);
-            }
-          }
-        } catch (e) {
-          warnings.push(`工作表 "${name}" 解析失败: ${e.message}`);
-        }
-      }
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "xlsx",
-        parseTime,
-        rowCount: totalRows,
-        fieldCount: fields.size,
-        fields: Array.from(fields),
-        sheetNames: workbook.sheetNames,
-        warnings
-      });
-      return workbook;
-    } catch (error) {
-      const parseTime = performance.now() - start;
-      updateHealth(this, {
-        name: this.name,
-        size: this.size,
-        lastModified: this.lastModified,
-        type: "xlsx",
-        parseTime,
-        error: error.message,
-        warnings: ["解析失败: " + error.message]
-      });
-      throw error;
-    }
+    const [{Workbook}, buffer] = await Promise.all([import("observablehq:stdlib/xlsx"), this.arrayBuffer()]);
+    return Workbook.load(buffer);
   }
 }
 
