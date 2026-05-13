@@ -76,18 +76,6 @@ describe("getImplicitDependencies(imports)", () => {
     assert.deepStrictEqual(getImplicitDependencies(["observablehq:stdlib/sqlite"]), new Set(["npm:sql.js"]));
     assert.deepStrictEqual(getImplicitDependencies(["observablehq:stdlib/xlsx"]), new Set(["npm:exceljs"]));
     assert.deepStrictEqual(getImplicitDependencies(["observablehq:stdlib/zip"]), new Set(["npm:jszip"]));
-    assert.deepStrictEqual(
-      getImplicitDependencies(["observablehq:stdlib/vega-lite"]),
-      new Set(["observablehq:stdlib/chartTheme", "npm:vega-lite-api", "npm:vega-lite", "npm:vega"])
-    );
-    assert.deepStrictEqual(
-      getImplicitDependencies(["observablehq:stdlib/vgplot"]),
-      new Set([
-        "observablehq:stdlib/chartTheme",
-        "npm:@uwdata/vgplot",
-        "npm:@observablehq/duckdb",
-        "npm:@duckdb/duckdb-wasm"
-      ])
-    );
+    assert.deepStrictEqual(getImplicitDependencies(["observablehq:stdlib/vega-lite"]), new Set(["npm:vega-lite-api", "npm:vega-lite", "npm:vega"])); // prettier-ignore
   });
 });

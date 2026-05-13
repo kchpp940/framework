@@ -180,14 +180,8 @@ export function getImplicitDependencies(imports: Iterable<string>): Set<string> 
   if (set.has("observablehq:stdlib/sqlite")) implicits.add("npm:sql.js");
   if (set.has("observablehq:stdlib/xlsx")) implicits.add("npm:exceljs");
   if (set.has("observablehq:stdlib/zip")) implicits.add("npm:jszip");
-  if (set.has("observablehq:stdlib/vega-lite")) {
-    implicits.add("observablehq:stdlib/chartTheme");
-    implicits.add("npm:vega-lite-api").add("npm:vega-lite").add("npm:vega");
-  }
-  if (set.has("observablehq:stdlib/vgplot")) {
-    implicits.add("observablehq:stdlib/chartTheme");
-    implicits.add("npm:@uwdata/vgplot").add("npm:@observablehq/duckdb").add("npm:@duckdb/duckdb-wasm");
-  }
+  if (set.has("observablehq:stdlib/vega-lite")) implicits.add("npm:vega-lite-api").add("npm:vega-lite").add("npm:vega");
+  if (set.has("observablehq:stdlib/vgplot")) implicits.add("npm:@uwdata/vgplot").add("npm:@observablehq/duckdb").add("npm:@duckdb/duckdb-wasm"); // prettier-ignore
   return implicits;
 }
 
