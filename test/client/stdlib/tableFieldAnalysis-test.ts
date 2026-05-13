@@ -1,30 +1,65 @@
 import assert from "node:assert";
-import {
-  clearDOM,
-  createCodeValidationHelpers,
-  createPanelAssertionHelpers,
-  dispatchClick,
-  setupJSDOM,
-  teardownJSDOM,
-  testDataSets
-} from "./testUtils.js";
+import {JSDOM} from "jsdom";
 
 describe("Field analysis panel DOM rendering", () => {
+  let dom: any;
   let window: any;
   let document: any;
+  let originalGlobals: Record<string, any> = {};
+
+  const testData = [
+    {name: "Alice", age: 25, score: 95.5, active: true},
+    {name: "Bob", age: 30, score: 85.0, active: false},
+    {name: "Charlie", age: 35, score: 90.5, active: true},
+    {name: "Alice", age: 25, score: null, active: true},
+    {name: null, age: 40, score: 80.0, active: false}
+  ];
 
   let createFieldAnalysisPanel: any;
   let getCodeFromButton: any;
-  let panelHelpers: any;
-  let codeHelpers: any;
 
   before(async () => {
-    const context = setupJSDOM();
-    window = context.window;
-    document = context.document;
+    dom = new JSDOM("<!DOCTYPE html><html><body></body></html>", {
+      runScripts: "dangerously",
+      pretendToBeVisual: true
+    });
 
-    panelHelpers = createPanelAssertionHelpers(assert);
-    codeHelpers = createCodeValidationHelpers(assert);
+    window = dom.window;
+    document = window.document;
+
+    originalGlobals = {
+      window: (globalThis as any).window,
+      document: (globalThis as any).document,
+      HTMLElement: (globalThis as any).HTMLElement,
+      customElements: (globalThis as any).customElements,
+      MutationObserver: (globalThis as any).MutationObserver,
+      requestAnimationFrame: (globalThis as any).requestAnimationFrame,
+      cancelAnimationFrame: (globalThis as any).cancelAnimationFrame,
+      Node: (globalThis as any).Node,
+      Document: (globalThis as any).Document,
+      Element: (globalThis as any).Element,
+      Text: (globalThis as any).Text,
+      Comment: (globalThis as any).Comment,
+      DOMParser: (globalThis as any).DOMParser,
+      XMLSerializer: (globalThis as any).XMLSerializer,
+      getComputedStyle: (globalThis as any).getComputedStyle
+    };
+
+    (globalThis as any).window = window;
+    (globalThis as any).document = document;
+    (globalThis as any).HTMLElement = window.HTMLElement;
+    (globalThis as any).customElements = window.customElements;
+    (globalThis as any).MutationObserver = window.MutationObserver;
+    (globalThis as any).requestAnimationFrame = window.requestAnimationFrame;
+    (globalThis as any).cancelAnimationFrame = window.cancelAnimationFrame;
+    (globalThis as any).Node = window.Node;
+    (globalThis as any).Document = window.Document;
+    (globalThis as any).Element = window.Element;
+    (globalThis as any).Text = window.Text;
+    (globalThis as any).Comment = window.Comment;
+    (globalThis as any).DOMParser = window.DOMParser;
+    (globalThis as any).XMLSerializer = window.XMLSerializer;
+    (globalThis as any).getComputedStyle = window.getComputedStyle;
 
     const module = await import("../../../src/client/stdlib/fieldAnalysisPanel.js");
     createFieldAnalysisPanel = module.createFieldAnalysisPanel;
@@ -32,29 +67,51 @@ describe("Field analysis panel DOM rendering", () => {
   });
 
   after(() => {
-    teardownJSDOM();
+    Object.keys(originalGlobals).forEach((key) => {
+      (globalThis as any)[key] = originalGlobals[key];
+    });
+
+    if (dom) {
+      dom.window.close();
+    }
   });
 
   afterEach(() => {
-    clearDOM(document);
+    while (document.body.firstChild) {
+      document.body.removeChild(document.body.firstChild);
+    }
   });
 
   describe("Field analysis panel rendering", () => {
     it("renders panel with correct structure", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age");
+      const panel = createFieldAnalysisPanel(testData, "age");
       document.body.appendChild(panel);
 
-      panelHelpers.assertPanelStructure(panel);
-      panelHelpers.assertPanelHasFieldName(panel, "age");
+      assert.ok(panel.classList.contains("observablehq-field-analysis-panel"), "Should have correct class");
+
+      const header = panel.querySelector(".observablehq-field-analysis-header");
+      assert.ok(header, "Should have header");
+
+      const headerTitle = header.querySelector("h3");
+      assert.ok(
+        headerTitle.textContent.includes("age"),
+        `Header should include field name "age", got: ${headerTitle.textContent}`
+      );
+
+      const closeButton = header.querySelector(".observablehq-field-analysis-close");
+      assert.ok(closeButton, "Should have close button");
+
+      const content = panel.querySelector(".observablehq-field-analysis-content");
+      assert.ok(content, "Should have content");
     });
 
     it("displays overview section with correct data", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age");
+      const panel = createFieldAnalysisPanel(testData, "age");
       document.body.appendChild(panel);
 
-      panelHelpers.assertOverviewTableExists(panel);
-
       const overviewTable = panel.querySelector(".observablehq-field-analysis-table");
+      assert.ok(overviewTable, "Should have overview table");
+
       const rows = overviewTable.querySelectorAll("tr");
       const overview: Record<string, string> = {};
       rows.forEach((row: any) => {
@@ -89,7 +146,7 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("displays numeric statistics section", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age");
+      const panel = createFieldAnalysisPanel(testData, "age");
       document.body.appendChild(panel);
 
       const sections = panel.querySelectorAll(".observablehq-field-analysis-section");
@@ -129,7 +186,7 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("displays top values section with distribution bars", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "name");
+      const panel = createFieldAnalysisPanel(testData, "name");
       document.body.appendChild(panel);
 
       const topValuesSection = panel.querySelector(".observablehq-top-values");
@@ -158,13 +215,12 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("displays code examples section", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age");
+      const panel = createFieldAnalysisPanel(testData, "age");
       document.body.appendChild(panel);
 
-      panelHelpers.assertCodeBlocksExist(panel);
-      panelHelpers.assertCopyButtonsExist(panel);
-
       const codeBlocks = panel.querySelectorAll(".observablehq-code-block");
+      assert.strictEqual(codeBlocks.length, 2, "Should have 2 code blocks");
+
       const plotBlock = codeBlocks[0];
       const plotHeader = plotBlock.querySelector(".observablehq-code-header span");
       assert.ok(plotHeader.textContent.includes("Plot"), `First should be Plot, got: ${plotHeader.textContent}`);
@@ -174,6 +230,8 @@ describe("Field analysis panel DOM rendering", () => {
       assert.ok(vegaHeader.textContent.includes("Vega"), `Second should be Vega-Lite, got: ${vegaHeader.textContent}`);
 
       const copyButtons = panel.querySelectorAll(".observablehq-copy-button");
+      assert.strictEqual(copyButtons.length, 2, "Should have 2 copy buttons");
+
       copyButtons.forEach((button: any) => {
         const code = getCodeFromButton(button);
         assert.ok(code && code.length > 0, "Code should not be empty");
@@ -181,7 +239,7 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("copy button contains correct code for numeric fields", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age");
+      const panel = createFieldAnalysisPanel(testData, "age");
       document.body.appendChild(panel);
 
       const copyButtons = panel.querySelectorAll(".observablehq-copy-button");
@@ -189,17 +247,18 @@ describe("Field analysis panel DOM rendering", () => {
       const plotCode = getCodeFromButton(copyButtons[0]);
       const vegaCode = getCodeFromButton(copyButtons[1]);
 
-      codeHelpers.assertValidPlotCode(plotCode, "age");
       assert.ok(plotCode.includes("histogram"), `Plot code should include histogram, got: ${plotCode}`);
+      assert.ok(plotCode.includes("age"), `Plot code should include age, got: ${plotCode}`);
 
-      codeHelpers.assertValidVegaLiteCode(vegaCode, "age", "quantitative");
       const vegaSpec = JSON.parse(vegaCode);
       assert.strictEqual(vegaSpec.mark, "bar");
       assert.ok(vegaSpec.encoding.x.bin, "Vega-Lite should have bin for numeric");
+      assert.strictEqual(vegaSpec.encoding.x.field, "age");
+      assert.strictEqual(vegaSpec.encoding.x.type, "quantitative");
     });
 
     it("copy button contains correct code for categorical fields", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "name");
+      const panel = createFieldAnalysisPanel(testData, "name");
       document.body.appendChild(panel);
 
       const copyButtons = panel.querySelectorAll(".observablehq-copy-button");
@@ -207,16 +266,17 @@ describe("Field analysis panel DOM rendering", () => {
       const plotCode = getCodeFromButton(copyButtons[0]);
       const vegaCode = getCodeFromButton(copyButtons[1]);
 
-      codeHelpers.assertValidPlotCode(plotCode, "name");
       assert.ok(plotCode.includes("barY"), `Plot code should include barY, got: ${plotCode}`);
+      assert.ok(plotCode.includes("name"), `Plot code should include name, got: ${plotCode}`);
 
-      codeHelpers.assertValidVegaLiteCode(vegaCode, "name", "nominal");
       const vegaSpec = JSON.parse(vegaCode);
       assert.strictEqual(vegaSpec.mark, "bar");
+      assert.strictEqual(vegaSpec.encoding.x.field, "name");
+      assert.strictEqual(vegaSpec.encoding.x.type, "nominal");
     });
 
     it("displays correct missing rate for field with nulls", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "score");
+      const panel = createFieldAnalysisPanel(testData, "score");
       document.body.appendChild(panel);
 
       const overviewTable = panel.querySelector(".observablehq-field-analysis-table");
@@ -237,7 +297,9 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("handles all-null field gracefully", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.allNull, "value");
+      const nullData = [{value: null}, {value: null}, {value: null}];
+
+      const panel = createFieldAnalysisPanel(nullData, "value");
       document.body.appendChild(panel);
 
       assert.ok(panel, "Panel should exist for all-null field");
@@ -273,7 +335,7 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("uses custom dataVariableName in generated code", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age", "penguins");
+      const panel = createFieldAnalysisPanel(testData, "age", "penguins");
       document.body.appendChild(panel);
 
       const copyButtons = panel.querySelectorAll(".observablehq-copy-button");
@@ -286,7 +348,7 @@ describe("Field analysis panel DOM rendering", () => {
     });
 
     it("close button removes panel from DOM", () => {
-      const panel = createFieldAnalysisPanel(testDataSets.withMissing, "age");
+      const panel = createFieldAnalysisPanel(testData, "age");
       document.body.appendChild(panel);
 
       assert.strictEqual(
@@ -296,7 +358,12 @@ describe("Field analysis panel DOM rendering", () => {
       );
 
       const closeButton = panel.querySelector(".observablehq-field-analysis-close");
-      dispatchClick(closeButton, window);
+
+      const clickEvent = new window.MouseEvent("click", {
+        bubbles: true,
+        cancelable: true
+      });
+      closeButton.dispatchEvent(clickEvent);
 
       assert.strictEqual(
         document.querySelectorAll(".observablehq-field-analysis-panel").length,
