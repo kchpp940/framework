@@ -1,7 +1,6 @@
 import assert from "node:assert";
 import {resolve} from "node:path";
 import MarkdownIt from "markdown-it";
-import {DEFAULT_CHART_THEME} from "../src/chartTheme.js";
 import type {DuckDBConfig} from "../src/config.js";
 import {normalizeConfig as config, mergeToc, readConfig, setCurrentDate} from "../src/config.js";
 import {LoaderResolver} from "../src/loader.js";
@@ -66,9 +65,7 @@ describe("readConfig(undefined, root)", () => {
         'Built with <a href="https://observablehq.com/" target="_blank">Observable</a> on <a title="2024-01-10T16:00:00">Jan 10, 2024</a>.',
       search: null,
       watchPath: resolve("test/input/build/config/observablehq.config.js"),
-      duckdb: DUCKDB_DEFAULTS,
-      chartTheme: DEFAULT_CHART_THEME,
-      hasCustomChartTheme: false
+      duckdb: DUCKDB_DEFAULTS
     });
   });
   it("returns the default config if no config file is found", async () => {
@@ -97,9 +94,7 @@ describe("readConfig(undefined, root)", () => {
         'Built with <a href="https://observablehq.com/" target="_blank">Observable</a> on <a title="2024-01-10T16:00:00">Jan 10, 2024</a>.',
       search: null,
       watchPath: undefined,
-      duckdb: DUCKDB_DEFAULTS,
-      chartTheme: DEFAULT_CHART_THEME,
-      hasCustomChartTheme: false
+      duckdb: DUCKDB_DEFAULTS
     });
   });
 });

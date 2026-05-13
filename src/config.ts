@@ -8,8 +8,6 @@ import {pathToFileURL} from "node:url";
 import he from "he";
 import type MarkdownIt from "markdown-it";
 import wrapAnsi from "wrap-ansi";
-import {normalizeChartTheme} from "./chartTheme.js";
-import type {ChartTheme, ChartThemeSpec} from "./chartTheme.js";
 import {DUCKDB_CORE_ALIASES, DUCKDB_CORE_EXTENSIONS} from "./duckdb.js";
 import {visitFiles} from "./files.js";
 import {formatIsoDate, formatLocaleDate} from "./format.js";
@@ -119,8 +117,6 @@ export interface Config {
   loaders: LoaderResolver;
   watchPath?: string;
   duckdb: DuckDBConfig;
-  chartTheme: ChartTheme;
-  hasCustomChartTheme: boolean;
 }
 
 export interface ConfigSpec {
@@ -151,7 +147,6 @@ export interface ConfigSpec {
   preserveExtension?: unknown;
   markdownIt?: unknown;
   duckdb?: unknown;
-  chartTheme?: unknown;
 }
 
 interface ScriptSpec {
@@ -288,8 +283,6 @@ export function normalizeConfig(spec: ConfigSpec = {}, defaultRoot?: string, wat
   const interpreters = normalizeInterpreters(spec.interpreters as any);
   const normalizePath = getPathNormalizer(spec);
   const duckdb = normalizeDuckDB(spec.duckdb);
-  const hasCustomChartTheme = spec.chartTheme !== undefined;
-  const chartTheme = normalizeChartTheme(spec.chartTheme as ChartThemeSpec);
 
   // If this path ends with a slash, then add an implicit /index to the
   // end of the path. Otherwise, remove the .html extension (we use clean
@@ -341,9 +334,7 @@ export function normalizeConfig(spec: ConfigSpec = {}, defaultRoot?: string, wat
     normalizePath,
     loaders: new LoaderResolver({root, interpreters}),
     watchPath,
-    duckdb,
-    chartTheme,
-    hasCustomChartTheme
+    duckdb
   };
   if (pages === undefined) Object.defineProperty(config, "pages", {get: () => readPages(root, md)});
   if (sidebar === undefined) Object.defineProperty(config, "sidebar", {get: () => config.pages.length > 0});

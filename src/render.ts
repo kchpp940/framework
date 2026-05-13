@@ -1,5 +1,4 @@
 import mime from "mime";
-import {chartThemeToJSON} from "./chartTheme.js";
 import type {Config, Page, Section} from "./config.js";
 import {mergeToc} from "./config.js";
 import {enoent} from "./error.js";
@@ -31,7 +30,7 @@ type RenderInternalOptions =
 
 export async function renderPage(page: MarkdownPage, options: RenderOptions & RenderInternalOptions): Promise<string> {
   const {data, params} = page;
-  const {base, path, title, preview, chartTheme, hasCustomChartTheme} = options;
+  const {base, path, title, preview} = options;
   const {loaders, resolvers = await getResolvers(page, options)} = options;
   const {draft = false, sidebar = options.sidebar} = data;
   const toc = mergeToc(data.toc, options.toc);
@@ -71,12 +70,6 @@ import ${preview || page.code.length ? `{${preview ? "open, " : ""}define} from 
         )};`
       : ""
   }${data?.sql ? `\nimport {registerTable} from ${JSON.stringify(resolveImport("npm:@observablehq/duckdb"))};` : ""}${
-    hasCustomChartTheme
-      ? `\nimport {setChartTheme} from ${JSON.stringify(
-          resolveImport("observablehq:stdlib/chartTheme")
-        )};\nsetChartTheme(${JSON.stringify(chartThemeToJSON(chartTheme))});`
-      : ""
-  }${
     files.size
       ? `\n${registerFiles(
           files,

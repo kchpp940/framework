@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.0.0-test">
+<title>Data to Chart Demo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.00000006.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.00000005.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.00000006.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.00000005.css">
+<link rel="modulepreload" href="./_observablehq/client.00000001.js">
+<link rel="modulepreload" href="./_observablehq/runtime.00000002.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.00000003.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.00000004.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.11/cd372fb8.js">
+<link rel="modulepreload" href="./_npm/htl@0.3.1/cd372fb8.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/cd372fb8.js">
+<script type="module">
+
+import {define} from "./_observablehq/client.00000001.js";
+
+define({id: "e3e4a6bf", inputs: ["Inputs"], outputs: ["salesData"], body: (Inputs) => {
+const salesData = [
+  {month: "Jan", sales: 1200, expenses: 800, profit: 400},
+  {month: "Feb", sales: 1500, expenses: 950, profit: 550},
+  {month: "Mar", sales: 1800, expenses: 1100, profit: 700},
+  {month: "Apr", sales: 1400, expenses: 850, profit: 550},
+  {month: "May", sales: 1600, expenses: 1000, profit: 600},
+  {month: "Jun", sales: 1900, expenses: 1200, profit: 700}
+];
+
+Inputs.table(salesData, {
+  dataVariableName: "salesData"
+})
+return {salesData};
+}});
+
+define({id: "6067f007", outputs: ["chartFrom","demoData","chartResult"], body: async () => {
+const {chartFrom} = await import("./_observablehq/stdlib.00000003.js");
+
+const demoData = [
+  {product: "Widget A", price: 25, quantity: 100, category: "Electronics"},
+  {product: "Widget B", price: 45, quantity: 75, category: "Electronics"},
+  {product: "Gadget X", price: 15, quantity: 200, category: "Accessories"},
+  {product: "Gadget Y", price: 30, quantity: 150, category: "Accessories"},
+  {product: "Tool Alpha", price: 55, quantity: 50, category: "Tools"},
+  {product: "Tool Beta", price: 65, quantity: 40, category: "Tools"}
+];
+
+const chartResult = chartFrom(demoData, {variableName: "demoData"});
+return {chartFrom,demoData,chartResult};
+}});
+
+define({id: "7cadc806", inputs: ["chartResult"], body: (chartResult) => {
+chartResult.show();
+}});
+
+define({id: "efcf347a", inputs: ["chartResult","display"], body: async (chartResult,display) => {
+display(await(
+// Get all available chart types
+chartResult.recommendations.map(r => r.name)
+))
+}});
+
+define({id: "1646de12", inputs: ["chartResult"], outputs: ["scatterCode"], body: (chartResult) => {
+// Get specific chart code
+const scatterCode = chartResult.getCode("scatter");
+return {scatterCode};
+}});
+
+define({id: "9c582f3a", outputs: ["quickChart","timeSeriesData","lineChartCode"], body: async () => {
+const {quickChart} = await import("./_observablehq/stdlib.00000003.js");
+
+const timeSeriesData = [
+  {date: new Date("2024-01-01"), value: 100},
+  {date: new Date("2024-02-01"), value: 120},
+  {date: new Date("2024-03-01"), value: 90},
+  {date: new Date("2024-04-01"), value: 150},
+  {date: new Date("2024-05-01"), value: 130},
+  {date: new Date("2024-06-01"), value: 170}
+];
+
+const lineChartCode = quickChart(timeSeriesData, "line", {
+  variableName: "timeSeriesData"
+});
+return {quickChart,timeSeriesData,lineChartCode};
+}});
+
+define({id: "3d100fa9", inputs: ["lineChartCode","display"], body: async (lineChartCode,display) => {
+display(await(
+// Observable Plot code
+lineChartCode.plot
+))
+}});
+
+define({id: "8b7c1996", inputs: ["lineChartCode","display"], body: async (lineChartCode,display) => {
+display(await(
+// Vega-Lite code (JSON)
+lineChartCode.vegaLite
+))
+}});
+
+define({id: "fad7e19b", inputs: ["salesData","demoData","timeSeriesData"], outputs: ["discoverFromRegistry","dataRegistry","discoveredVariables"], body: async (salesData,demoData,timeSeriesData) => {
+const {discoverFromRegistry} = await import("./_observablehq/stdlib.00000003.js");
+
+const dataRegistry = {
+  salesData,
+  demoData,
+  timeSeriesData
+};
+
+const discoveredVariables = discoverFromRegistry(dataRegistry);
+return {discoverFromRegistry,dataRegistry,discoveredVariables};
+}});
+
+define({id: "18f5839e", inputs: ["discoveredVariables","display"], body: async (discoveredVariables,display) => {
+display(await(
+discoveredVariables
+))
+}});
+
+define({id: "03bece90", outputs: ["chartFrom","sampleData","result","bubbleCode"], body: async () => {
+const {chartFrom} = await import("./_observablehq/stdlib.00000003.js");
+
+// Step 1: Define your data
+const sampleData = [
+  {x: 1, y: 2, z: 100},
+  {x: 2, y: 4, z: 200},
+  {x: 3, y: 6, z: 300},
+  {x: 4, y: 8, z: 400},
+  {x: 5, y: 10, z: 500}
+];
+
+// Step 2: Generate chart recommendations
+const result = chartFrom(sampleData, {variableName: "sampleData"});
+
+// Step 3: Get code for a specific chart
+const bubbleCode = result.getCode("bubble");
+return {chartFrom,sampleData,result,bubbleCode};
+}});
+
+define({id: "e1453b08", inputs: ["Plot","sampleData","display"], body: async (Plot,sampleData,display) => {
+display(await(
+// Use the generated Plot code directly
+Plot.plot({
+  marks: [Plot.dot(sampleData, {x: "x", y: "y", r: "z"})],
+  x: {grid: true},
+  y: {grid: true}
+})
+))
+}});
+
+define({id: "16c5cd13", inputs: ["result"], body: (result) => {
+// Or display the interactive panel
+result.show();
+}});
+
+</script>
+</head>
+<body>
+<div id="observablehq-center">
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type)[id], h2:first-child[id], :not(h1) + h2[id]">
+<nav>
+<div>Contents</div>
+<ol>
+<li class="observablehq-secondary-link"><a href="#1-inputs-table-most-direct-entry">1. Inputs.table - Most Direct Entry</a></li>
+<li class="observablehq-secondary-link"><a href="#2-chart-from-programmatic-api">2. chartFrom - Programmatic API</a></li>
+<li class="observablehq-secondary-link"><a href="#3-quick-chart-quick-code-generation">3. quickChart - Quick Code Generation</a></li>
+<li class="observablehq-secondary-link"><a href="#4-registry-pattern-multiple-datasets">4. Registry Pattern - Multiple Datasets</a></li>
+<li class="observablehq-secondary-link"><a href="#supported-chart-types">Supported Chart Types</a></li>
+<li class="observablehq-secondary-link"><a href="#example-full-workflow">Example: Full Workflow</a></li>
+</ol>
+</nav>
+</aside>
+<main id="observablehq-main" class="observablehq">
+<h1 id="data-to-chart-demo" tabindex="-1"><a class="observablehq-header-anchor" href="#data-to-chart-demo">Data to Chart Demo</a></h1>
+<p>This page demonstrates three ways to use the "Data to Chart" feature:</p>
+<h2 id="1-inputs-table-most-direct-entry" tabindex="-1"><a class="observablehq-header-anchor" href="#1-inputs-table-most-direct-entry">1. Inputs.table - Most Direct Entry</a></h2>
+<p>The table input automatically adds a "Data to Chart" button above the table. Click it to see recommended visualizations.</p>
+<div class="observablehq observablehq--block"><!--:e3e4a6bf:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-keyword">const</span> salesData = [
+  {<span class="hljs-attr">month</span>: <span class="hljs-string">"Jan"</span>, <span class="hljs-attr">sales</span>: <span class="hljs-number">1200</span>, <span class="hljs-attr">expenses</span>: <span class="hljs-number">800</span>, <span class="hljs-attr">profit</span>: <span class="hljs-number">400</span>},
+  {<span class="hljs-attr">month</span>: <span class="hljs-string">"Feb"</span>, <span class="hljs-attr">sales</span>: <span class="hljs-number">1500</span>, <span class="hljs-attr">expenses</span>: <span class="hljs-number">950</span>, <span class="hljs-attr">profit</span>: <span class="hljs-number">550</span>},
+  {<span class="hljs-attr">month</span>: <span class="hljs-string">"Mar"</span>, <span class="hljs-attr">sales</span>: <span class="hljs-number">1800</span>, <span class="hljs-attr">expenses</span>: <span class="hljs-number">1100</span>, <span class="hljs-attr">profit</span>: <span class="hljs-number">700</span>},
+  {<span class="hljs-attr">month</span>: <span class="hljs-string">"Apr"</span>, <span class="hljs-attr">sales</span>: <span class="hljs-number">1400</span>, <span class="hljs-attr">expenses</span>: <span class="hljs-number">850</span>, <span class="hljs-attr">profit</span>: <span class="hljs-number">550</span>},
+  {<span class="hljs-attr">month</span>: <span class="hljs-string">"May"</span>, <span class="hljs-attr">sales</span>: <span class="hljs-number">1600</span>, <span class="hljs-attr">expenses</span>: <span class="hljs-number">1000</span>, <span class="hljs-attr">profit</span>: <span class="hljs-number">600</span>},
+  {<span class="hljs-attr">month</span>: <span class="hljs-string">"Jun"</span>, <span class="hljs-attr">sales</span>: <span class="hljs-number">1900</span>, <span class="hljs-attr">expenses</span>: <span class="hljs-number">1200</span>, <span class="hljs-attr">profit</span>: <span class="hljs-number">700</span>}
+];
+
+<span class="hljs-title class_">Inputs</span>.<span class="hljs-title function_">table</span>(salesData, {
+  <span class="hljs-attr">dataVariableName</span>: <span class="hljs-string">"salesData"</span>
+})
+</code></pre>
+<h2 id="2-chart-from-programmatic-api" tabindex="-1"><a class="observablehq-header-anchor" href="#2-chart-from-programmatic-api">2. chartFrom - Programmatic API</a></h2>
+<p>Use <code>chartFrom</code> to programmatically generate chart recommendations and display a panel.</p>
+<div class="observablehq observablehq--block"><!--:6067f007:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-keyword">import</span> {chartFrom} <span class="hljs-keyword">from</span> <span class="hljs-string">"observablehq:stdlib"</span>;
+
+<span class="hljs-keyword">const</span> demoData = [
+  {<span class="hljs-attr">product</span>: <span class="hljs-string">"Widget A"</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">25</span>, <span class="hljs-attr">quantity</span>: <span class="hljs-number">100</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">"Electronics"</span>},
+  {<span class="hljs-attr">product</span>: <span class="hljs-string">"Widget B"</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">45</span>, <span class="hljs-attr">quantity</span>: <span class="hljs-number">75</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">"Electronics"</span>},
+  {<span class="hljs-attr">product</span>: <span class="hljs-string">"Gadget X"</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">15</span>, <span class="hljs-attr">quantity</span>: <span class="hljs-number">200</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">"Accessories"</span>},
+  {<span class="hljs-attr">product</span>: <span class="hljs-string">"Gadget Y"</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">30</span>, <span class="hljs-attr">quantity</span>: <span class="hljs-number">150</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">"Accessories"</span>},
+  {<span class="hljs-attr">product</span>: <span class="hljs-string">"Tool Alpha"</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">55</span>, <span class="hljs-attr">quantity</span>: <span class="hljs-number">50</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">"Tools"</span>},
+  {<span class="hljs-attr">product</span>: <span class="hljs-string">"Tool Beta"</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">65</span>, <span class="hljs-attr">quantity</span>: <span class="hljs-number">40</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">"Tools"</span>}
+];
+
+<span class="hljs-keyword">const</span> chartResult = <span class="hljs-title function_">chartFrom</span>(demoData, {<span class="hljs-attr">variableName</span>: <span class="hljs-string">"demoData"</span>});
+</code></pre>
+<div class="observablehq observablehq--block"><!--:7cadc806:--></div>
+<p>The result object provides:</p>
+<ul>
+<li><code>analysis</code> - dataset analysis</li>
+<li><code>recommendations</code> - all chart recommendations</li>
+<li><code>show()</code> - display the interactive panel</li>
+<li><code>getCode(type)</code> - get code for specific chart type</li>
+<li><code>getAllCodes()</code> - get all generated codes</li>
+</ul>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:efcf347a:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-comment">// Get all available chart types</span>
+chartResult.<span class="hljs-property">recommendations</span>.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">r</span> =&gt;</span> r.<span class="hljs-property">name</span>)
+</code></pre>
+<div class="observablehq observablehq--block"><!--:1646de12:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-comment">// Get specific chart code</span>
+<span class="hljs-keyword">const</span> scatterCode = chartResult.<span class="hljs-title function_">getCode</span>(<span class="hljs-string">"scatter"</span>);
+</code></pre>
+<h2 id="3-quick-chart-quick-code-generation" tabindex="-1"><a class="observablehq-header-anchor" href="#3-quick-chart-quick-code-generation">3. quickChart - Quick Code Generation</a></h2>
+<p>Use <code>quickChart</code> to directly get code for a specific chart type without displaying a panel.</p>
+<div class="observablehq observablehq--block"><!--:9c582f3a:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-keyword">import</span> {quickChart} <span class="hljs-keyword">from</span> <span class="hljs-string">"observablehq:stdlib"</span>;
+
+<span class="hljs-keyword">const</span> timeSeriesData = [
+  {<span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">"2024-01-01"</span>), <span class="hljs-attr">value</span>: <span class="hljs-number">100</span>},
+  {<span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">"2024-02-01"</span>), <span class="hljs-attr">value</span>: <span class="hljs-number">120</span>},
+  {<span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">"2024-03-01"</span>), <span class="hljs-attr">value</span>: <span class="hljs-number">90</span>},
+  {<span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">"2024-04-01"</span>), <span class="hljs-attr">value</span>: <span class="hljs-number">150</span>},
+  {<span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">"2024-05-01"</span>), <span class="hljs-attr">value</span>: <span class="hljs-number">130</span>},
+  {<span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">"2024-06-01"</span>), <span class="hljs-attr">value</span>: <span class="hljs-number">170</span>}
+];
+
+<span class="hljs-keyword">const</span> lineChartCode = <span class="hljs-title function_">quickChart</span>(timeSeriesData, <span class="hljs-string">"line"</span>, {
+  <span class="hljs-attr">variableName</span>: <span class="hljs-string">"timeSeriesData"</span>
+});
+</code></pre>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:3d100fa9:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-comment">// Observable Plot code</span>
+lineChartCode.<span class="hljs-property">plot</span>
+</code></pre>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:8b7c1996:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-comment">// Vega-Lite code (JSON)</span>
+lineChartCode.<span class="hljs-property">vegaLite</span>
+</code></pre>
+<h2 id="4-registry-pattern-multiple-datasets" tabindex="-1"><a class="observablehq-header-anchor" href="#4-registry-pattern-multiple-datasets">4. Registry Pattern - Multiple Datasets</a></h2>
+<p>If you have multiple datasets, use the registry pattern to discover them.</p>
+<div class="observablehq observablehq--block"><!--:fad7e19b:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-keyword">import</span> {discoverFromRegistry} <span class="hljs-keyword">from</span> <span class="hljs-string">"observablehq:stdlib"</span>;
+
+<span class="hljs-keyword">const</span> dataRegistry = {
+  salesData,
+  demoData,
+  timeSeriesData
+};
+
+<span class="hljs-keyword">const</span> discoveredVariables = <span class="hljs-title function_">discoverFromRegistry</span>(dataRegistry);
+</code></pre>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:18f5839e:--></div>
+<pre data-language="js"><code class="language-js">discoveredVariables
+</code></pre>
+<h2 id="supported-chart-types" tabindex="-1"><a class="observablehq-header-anchor" href="#supported-chart-types">Supported Chart Types</a></h2>
+<p>The system automatically recommends charts based on field types:</p>
+<table>
+<thead>
+<tr>
+<th>Chart Type</th>
+<th>Required Fields</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scatter Plot</td>
+<td>2+ numeric</td>
+<td>Compare two numeric fields</td>
+</tr>
+<tr>
+<td>Bar Chart</td>
+<td>1 categorical + 1 numeric</td>
+<td>Show values by category</td>
+</tr>
+<tr>
+<td>Line Chart</td>
+<td>1 date + 1 numeric</td>
+<td>Show trends over time</td>
+</tr>
+<tr>
+<td>Count Bar Chart</td>
+<td>1 categorical</td>
+<td>Count records by category</td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td>1 numeric</td>
+<td>Show distribution</td>
+</tr>
+<tr>
+<td>Bubble Chart</td>
+<td>3+ numeric</td>
+<td>Three numeric dimensions</td>
+</tr>
+<tr>
+<td>Faceted Chart</td>
+<td>2 categorical + 1 numeric</td>
+<td>Faceted visualization</td>
+</tr>
+<tr>
+<td>Summary Table</td>
+<td>any</td>
+<td>Summary of all fields</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example-full-workflow" tabindex="-1"><a class="observablehq-header-anchor" href="#example-full-workflow">Example: Full Workflow</a></h2>
+<div class="observablehq observablehq--block"><!--:03bece90:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-keyword">import</span> {chartFrom} <span class="hljs-keyword">from</span> <span class="hljs-string">"observablehq:stdlib"</span>;
+
+<span class="hljs-comment">// Step 1: Define your data</span>
+<span class="hljs-keyword">const</span> sampleData = [
+  {<span class="hljs-attr">x</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">z</span>: <span class="hljs-number">100</span>},
+  {<span class="hljs-attr">x</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">4</span>, <span class="hljs-attr">z</span>: <span class="hljs-number">200</span>},
+  {<span class="hljs-attr">x</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">6</span>, <span class="hljs-attr">z</span>: <span class="hljs-number">300</span>},
+  {<span class="hljs-attr">x</span>: <span class="hljs-number">4</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">z</span>: <span class="hljs-number">400</span>},
+  {<span class="hljs-attr">x</span>: <span class="hljs-number">5</span>, <span class="hljs-attr">y</span>: <span class="hljs-number">10</span>, <span class="hljs-attr">z</span>: <span class="hljs-number">500</span>}
+];
+
+<span class="hljs-comment">// Step 2: Generate chart recommendations</span>
+<span class="hljs-keyword">const</span> result = <span class="hljs-title function_">chartFrom</span>(sampleData, {<span class="hljs-attr">variableName</span>: <span class="hljs-string">"sampleData"</span>});
+
+<span class="hljs-comment">// Step 3: Get code for a specific chart</span>
+<span class="hljs-keyword">const</span> bubbleCode = result.<span class="hljs-title function_">getCode</span>(<span class="hljs-string">"bubble"</span>);
+</code></pre>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:e1453b08:--></div>
+<pre data-language="js"><code class="language-js"><span class="hljs-comment">// Use the generated Plot code directly</span>
+<span class="hljs-title class_">Plot</span>.<span class="hljs-title function_">plot</span>({
+  <span class="hljs-attr">marks</span>: [<span class="hljs-title class_">Plot</span>.<span class="hljs-title function_">dot</span>(sampleData, {<span class="hljs-attr">x</span>: <span class="hljs-string">"x"</span>, <span class="hljs-attr">y</span>: <span class="hljs-string">"y"</span>, <span class="hljs-attr">r</span>: <span class="hljs-string">"z"</span>})],
+  <span class="hljs-attr">x</span>: {<span class="hljs-attr">grid</span>: <span class="hljs-literal">true</span>},
+  <span class="hljs-attr">y</span>: {<span class="hljs-attr">grid</span>: <span class="hljs-literal">true</span>}
+})
+</code></pre>
+<div class="observablehq observablehq--block"><!--:16c5cd13:--></div>
+</main>
+<footer id="observablehq-footer">
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2024-01-10T16:00:00">Jan 10, 2024</a>.</div>
+</footer>
+</div>
+</body>
+</html>
