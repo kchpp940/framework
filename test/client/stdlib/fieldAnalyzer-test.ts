@@ -1,11 +1,6 @@
 import {expect} from "chai";
-import {
-  analyzeField,
-  formatPercentage,
-  formatValue,
-  generatePlotCode,
-  generateVegaLiteCode
-} from "../../../src/client/stdlib/fieldAnalyzer.js";
+import {analyzeField, formatPercentage, formatValue} from "../../../src/client/stdlib/fieldAnalyzer.js";
+import {generatePlotCode, generateVegaLiteCode} from "../../../src/client/stdlib/codeGenerator.js";
 
 describe("fieldAnalyzer", () => {
   describe("analyzeField", () => {
