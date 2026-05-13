@@ -1,5 +1,4 @@
-import {formatPercentage, formatValue, generatePlotCode, generateVegaLiteCode} from "./codeGenerators.js";
-import {analyzeField} from "./fieldAnalyzer.js";
+import {analyzeField, formatPercentage, formatValue, generatePlotCode, generateVegaLiteCode} from "./fieldAnalyzer.js";
 
 const codeMap = new WeakMap();
 
