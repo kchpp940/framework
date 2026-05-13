@@ -1,10 +1,36 @@
 import {table as _table} from "@observablehq/inputs";
+import {getChartTheme} from "./chartTheme.js";
 import {createFieldAnalysisPanel} from "./fieldAnalysisPanel.js";
+
+function applyTableTheme(tableElement) {
+  const theme = getChartTheme();
+
+  tableElement.classList.add("__ns__-table");
+
+  if (theme.table) {
+    if (theme.table.headerBackground) {
+      tableElement.style.setProperty("--table-header-background", theme.table.headerBackground);
+    }
+    if (theme.table.headerTextColor) {
+      tableElement.style.setProperty("--table-header-text-color", theme.table.headerTextColor);
+    }
+    if (theme.table.rowBackground) {
+      tableElement.style.setProperty("--table-row-background", theme.table.rowBackground);
+    }
+    if (theme.table.rowAlternateBackground) {
+      tableElement.style.setProperty("--table-row-alternate-background", theme.table.rowAlternateBackground);
+    }
+  }
+
+  return tableElement;
+}
 
 export function table(data, options = {}) {
   const {fieldAnalysis = true, dataVariableName = "data", ...tableOptions} = options;
 
   const tableElement = _table(data, tableOptions);
+
+  applyTableTheme(tableElement);
 
   if (fieldAnalysis) {
     enhanceTableWithFieldAnalysis(tableElement, data, dataVariableName);
