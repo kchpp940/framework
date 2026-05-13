@@ -227,6 +227,131 @@ function computeStatistics(values, type) {
   return {};
 }
 
+export function generatePlotCode(fieldAnalysis, dataVariableName = "data") {
+  if (!fieldAnalysis) {
+    return "";
+  }
+
+  const {fieldName, inferredType} = fieldAnalysis;
+  const escapedFieldName = fieldName.includes(" ") || /^[0-9]/.test(fieldName) ? `"${fieldName}"` : fieldName;
+
+  if (inferredType === "number") {
+    return `Plot.histogram(${dataVariableName}, {x: ${escapedFieldName}}).plot()`;
+  }
+
+  if (inferredType === "string" || inferredType === "boolean") {
+    return `Plot.barY(${dataVariableName}, {x: ${escapedFieldName}}).plot({y: {grid: true}})`;
+  }
+
+  if (inferredType === "date") {
+    return `Plot.lineY(${dataVariableName}, {x: ${escapedFieldName}, y: Plot.countY()}).plot()`;
+  }
+
+  if (inferredType === "empty") {
+    return "// Field contains only null values";
+  }
+
+  return `Plot.plot({marks: [Plot.dot(${dataVariableName}, {x: ${escapedFieldName}})]})`;
+}
+
+export function generateVegaLiteCode(fieldAnalysis, dataVariableName = "data") {
+  if (!fieldAnalysis) {
+    return "";
+  }
+
+  const {fieldName, inferredType} = fieldAnalysis;
+
+  const getFieldType = () => {
+    switch (inferredType) {
+      case "number":
+        return "quantitative";
+      case "date":
+        return "temporal";
+      case "boolean":
+      case "string":
+        return "nominal";
+      case "object":
+        return "nominal";
+      default:
+        return "nominal";
+    }
+  };
+
+  const fieldType = getFieldType();
+
+  if (inferredType === "empty") {
+    return JSON.stringify(
+      {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        note: "Field contains only null values"
+      },
+      null,
+      2
+    );
+  }
+
+  if (inferredType === "number") {
+    return JSON.stringify(
+      {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        data: {name: dataVariableName},
+        mark: "bar",
+        encoding: {
+          x: {bin: true, field: fieldName, type: fieldType},
+          y: {aggregate: "count", type: "quantitative"}
+        }
+      },
+      null,
+      2
+    );
+  }
+
+  if (inferredType === "string" || inferredType === "boolean") {
+    return JSON.stringify(
+      {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        data: {name: dataVariableName},
+        mark: "bar",
+        encoding: {
+          x: {field: fieldName, type: fieldType},
+          y: {aggregate: "count", type: "quantitative"}
+        }
+      },
+      null,
+      2
+    );
+  }
+
+  if (inferredType === "date") {
+    return JSON.stringify(
+      {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        data: {name: dataVariableName},
+        mark: "line",
+        encoding: {
+          x: {field: fieldName, type: fieldType},
+          y: {aggregate: "count", type: "quantitative"}
+        }
+      },
+      null,
+      2
+    );
+  }
+
+  return JSON.stringify(
+    {
+      $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+      data: {name: dataVariableName},
+      mark: "point",
+      encoding: {
+        x: {field: fieldName, type: fieldType}
+      }
+    },
+    null,
+    2
+  );
+}
+
 export function formatValue(value) {
   if (value === null || value === undefined) {
     return "(null)";
