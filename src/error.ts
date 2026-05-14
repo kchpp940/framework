@@ -1,4 +1,5 @@
 import assert from "node:assert";
+import type {DiagnosticCategory, DiagnosticLocation} from "./diagnostic.js";
 
 interface HttpErrorOptions extends ErrorOptions {
   details?: unknown;
@@ -89,5 +90,107 @@ export class CliError extends Error {
     if (exitCode !== undefined && error.exitCode !== exitCode) return false;
     if (print !== undefined && error.print !== print) return false;
     return true;
+  }
+}
+
+export interface DiagnosticErrorDetails {
+  category: DiagnosticCategory;
+  location?: DiagnosticLocation;
+  suggestion?: string;
+  details?: string;
+}
+
+export class DiagnosticError extends Error {
+  public readonly diagnostic: DiagnosticErrorDetails;
+
+  constructor(message: string, diagnostic: DiagnosticErrorDetails, options?: ErrorOptions) {
+    super(message, options);
+    this.diagnostic = diagnostic;
+    Error.captureStackTrace(this, DiagnosticError);
+  }
+
+  static fromError(error: Error, diagnostic: DiagnosticErrorDetails, options?: ErrorOptions): DiagnosticError {
+    const diagnosticError = new DiagnosticError(error.message, diagnostic, {
+      cause: error,
+      ...options
+    });
+    if (error.stack) {
+      diagnosticError.stack = error.stack;
+    }
+    return diagnosticError;
+  }
+}
+
+export function isDiagnosticError(error: unknown): error is DiagnosticError {
+  return error instanceof Error && "diagnostic" in error;
+}
+
+export class ConfigError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "config",
+      location,
+      suggestion: "查看 observablehq.config.ts 配置文件"
+    }, options);
+  }
+}
+
+export class DependencyError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "dependency",
+      location,
+      suggestion: "检查 package.json 中的依赖配置，运行 npm install 确保所有依赖已安装"
+    }, options);
+  }
+}
+
+export class PageError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "page",
+      location,
+      suggestion: "检查页面代码语法和引用是否正确"
+    }, options);
+  }
+}
+
+export class HotReloadError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "hot-reload",
+      location,
+      suggestion: "保存文件后检查代码是否有语法错误"
+    }, options);
+  }
+}
+
+export class ModuleLoadError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "module-load",
+      location,
+      suggestion: "检查模块路径和导入语句是否正确"
+    }, options);
+  }
+}
+
+export class StyleInjectError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "style-inject",
+      location,
+      suggestion: "检查样式文件路径和 CSS 语法是否正确"
+    }, options);
+  }
+}
+
+export class RuntimeError extends DiagnosticError {
+  constructor(message: string, location?: DiagnosticLocation, options?: ErrorOptions) {
+    super(message, {
+      category: "runtime",
+      location,
+      suggestion: "检查代码运行时逻辑和变量引用"
+    }, options);
   }
 }

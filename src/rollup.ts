@@ -5,6 +5,7 @@ import {build} from "esbuild";
 import type {AstNode, OutputChunk, Plugin, ResolveIdResult} from "rollup";
 import {rollup} from "rollup";
 import esbuild from "rollup-plugin-esbuild";
+import {globalDiagnosticManager, createStyleInjectError, createModuleLoadError} from "./diagnostic.js";
 import {getClientPath, getStylePath} from "./files.js";
 import {annotatePath} from "./javascript/annotate.js";
 import type {StringLiteral} from "./javascript/source.js";
@@ -43,16 +44,25 @@ export async function bundleStyles({
   path?: string;
   theme?: string[];
 }): Promise<string> {
-  const result = await build({
-    bundle: true,
-    ...(path ? {entryPoints: [path]} : {stdin: {contents: renderTheme(theme!), loader: "css"}}),
-    write: false,
-    minify,
-    alias: STYLE_MODULES
-  });
-  let text = result.outputFiles[0].text;
-  if (path === getClientPath("stdlib/inputs.css")) text = rewriteInputsNamespace(text);
-  return text;
+  try {
+    const result = await build({
+      bundle: true,
+      ...(path ? {entryPoints: [path]} : {stdin: {contents: renderTheme(theme!), loader: "css"}}),
+      write: false,
+      minify,
+      alias: STYLE_MODULES
+    });
+    let text = result.outputFiles[0].text;
+    if (path === getClientPath("stdlib/inputs.css")) text = rewriteInputsNamespace(text);
+    return text;
+  } catch (error) {
+    globalDiagnosticManager.add(createStyleInjectError("样式打包失败", {
+      details: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      location: path ? {path} : {path: theme ? `theme: ${theme.join(", ")}` : "unknown"}
+    }));
+    throw error;
+  }
 }
 
 type ImportResolver = (specifier: string) => Promise<string | undefined> | string | undefined;
@@ -69,37 +79,49 @@ export async function rollupClient(
   }: {define?: {[key: string]: string}; keepNames?: boolean; minify?: boolean; resolveImport?: ImportResolver} = {}
 ): Promise<string> {
   if (typeof resolveImport !== "function") throw new Error(`invalid resolveImport: ${resolveImport}`);
-  const bundle = await rollup({
-    input,
-    external: [/^https:/],
-    plugins: [
-      nodeResolve({resolveOnly: BUNDLED_MODULES}),
-      importResolve(input, path, resolveImport),
-      esbuild({
-        format: "esm",
-        platform: "browser",
-        target: ["es2022", "chrome96", "firefox96", "safari16", "node18"],
-        exclude: [], // don’t exclude node_modules
-        keepNames,
-        minify,
-        define: {
-          "process.env.OBSERVABLE_ORIGIN": JSON.stringify(String(getObservableUiOrigin()).replace(/\/$/, "")),
-          ...define
-        }
-      }),
-      importMetaResolve(path, resolveImport)
-    ],
-    onwarn(message, warn) {
-      if (message.code === "CIRCULAR_DEPENDENCY") return;
-      warn(message);
-    }
-  });
+  
+  let bundle;
   try {
-    const output = await bundle.generate({format: "es"});
-    const code = output.output.find((o): o is OutputChunk => o.type === "chunk")!.code; // TODO don’t assume one chunk?
-    return rewriteTypeScriptImports(code);
-  } finally {
-    await bundle.close();
+    bundle = await rollup({
+      input,
+      external: [/^https:/],
+      plugins: [
+        nodeResolve({resolveOnly: BUNDLED_MODULES}),
+        importResolve(input, path, resolveImport),
+        esbuild({
+          format: "esm",
+          platform: "browser",
+          target: ["es2022", "chrome96", "firefox96", "safari16", "node18"],
+          exclude: [], // don’t exclude node_modules
+          keepNames,
+          minify,
+          define: {
+            "process.env.OBSERVABLE_ORIGIN": JSON.stringify(String(getObservableUiOrigin()).replace(/\/$/, "")),
+            ...define
+          }
+        }),
+        importMetaResolve(path, resolveImport)
+      ],
+      onwarn(message, warn) {
+        if (message.code === "CIRCULAR_DEPENDENCY") return;
+        warn(message);
+      }
+    });
+    
+    try {
+      const output = await bundle.generate({format: "es"});
+      const code = output.output.find((o): o is OutputChunk => o.type === "chunk")!.code; // TODO don’t assume one chunk?
+      return rewriteTypeScriptImports(code);
+    } finally {
+      await bundle.close();
+    }
+  } catch (error) {
+    globalDiagnosticManager.add(createModuleLoadError("客户端模块打包失败", {
+      details: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      location: {path}
+    }));
+    throw error;
   }
 }
 

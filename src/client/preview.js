@@ -10,6 +10,190 @@ let maxReopenDelay = 30000;
 let reopenDelay = minReopenDelay;
 let reopenDecay = 1.5; // exponential backoff factor
 
+const diagnostics = new Map();
+
+function formatDiagnostic(diagnostic) {
+  const timestamp = new Date(diagnostic.timestamp).toISOString();
+  const prefix = `[${diagnostic.severity.toUpperCase()}] [${diagnostic.category}]`;
+  let result = `${prefix} ${diagnostic.message}\n`;
+
+  if (diagnostic.location) {
+    result += `  Location: ${diagnostic.location.file || diagnostic.location.path || "unknown"}`;
+    if (diagnostic.location.line !== undefined) {
+      result += `:${diagnostic.location.line}`;
+      if (diagnostic.location.column !== undefined) {
+        result += `:${diagnostic.location.column}`;
+      }
+    }
+    result += "\n";
+  }
+
+  if (diagnostic.details) {
+    result += `  Details: ${diagnostic.details}\n`;
+  }
+
+  if (diagnostic.suggestion) {
+    result += `  Suggestion: ${diagnostic.suggestion}\n`;
+  }
+
+  if (diagnostic.stack) {
+    result += `  Stack: ${diagnostic.stack}\n`;
+  }
+
+  result += `  Time: ${timestamp}`;
+  return result;
+}
+
+function handleDiagnostic(diagnostic) {
+  diagnostics.set(diagnostic.id, diagnostic);
+  
+  const formatted = formatDiagnostic(diagnostic);
+  
+  switch (diagnostic.severity) {
+    case "error":
+      console.error(formatted);
+      break;
+    case "warning":
+      console.warn(formatted);
+      break;
+    case "info":
+      console.info(formatted);
+      break;
+    default:
+      console.log(formatted);
+  }
+
+  showDiagnosticUI(diagnostic);
+}
+
+function showDiagnosticUI(diagnostic) {
+  let panel = document.getElementById("observablehq-diagnostics");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "observablehq-diagnostics";
+    panel.style.cssText = `
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-height: 40vh;
+      overflow-y: auto;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      border-top: 1px solid #333;
+      z-index: 99999;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    `;
+    document.body.appendChild(panel);
+  }
+
+  const severityColors = {
+    error: "#f48771",
+    warning: "#cca700",
+    info: "#75beff"
+  };
+
+  const categoryLabels = {
+    config: "配置问题",
+    dependency: "依赖问题",
+    page: "页面问题",
+    runtime: "运行时问题",
+    startup: "启动问题",
+    "hot-reload": "热更新问题",
+    "module-load": "模块加载问题",
+    "style-inject": "样式注入问题"
+  };
+
+  const item = document.createElement("div");
+  item.style.cssText = `
+    padding: 8px 12px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+  `;
+  item.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+      <span style="color: ${severityColors[diagnostic.severity] || severityColors.info}; font-weight: 600;">
+        ${diagnostic.severity.toUpperCase()}
+      </span>
+      <span style="color: #858585; padding: 2px 6px; background: #2d2d2d; border-radius: 3px; font-size: 11px;">
+        ${categoryLabels[diagnostic.category] || diagnostic.category}
+      </span>
+      <span style="color: #6e6e6e; font-size: 11px;">
+        ${new Date(diagnostic.timestamp).toLocaleTimeString()}
+      </span>
+    </div>
+    <div style="color: #d4d4d4; margin-bottom: 4px;">
+      ${diagnostic.message}
+    </div>
+    ${diagnostic.location ? `<div style="color: #858585; font-size: 12px;">
+      位置: ${diagnostic.location.file || diagnostic.location.path || "未知"}${diagnostic.location.line !== undefined ? `:${diagnostic.location.line}` : ""}
+    </div>` : ""}
+    ${diagnostic.suggestion ? `<div style="color: #4ec9b0; font-size: 12px; margin-top: 4px;">
+      💡 ${diagnostic.suggestion}
+    </div>` : ""}
+  `;
+
+  item.addEventListener("click", () => {
+    if (item.getAttribute("data-expanded") === "true") {
+      item.setAttribute("data-expanded", "false");
+      const details = item.querySelector(".diagnostic-details");
+      if (details) details.remove();
+    } else {
+      item.setAttribute("data-expanded", "true");
+      const details = document.createElement("div");
+      details.className = "diagnostic-details";
+      details.style.cssText = `
+        margin-top: 8px;
+        padding: 8px;
+        background: #2d2d2d;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      `;
+      details.textContent = formatDiagnostic(diagnostic);
+      item.appendChild(details);
+    }
+  });
+
+  panel.insertBefore(item, panel.firstChild);
+
+  const maxItems = 50;
+  while (panel.children.length > maxItems) {
+    panel.removeChild(panel.lastChild);
+  }
+}
+
+function clearDiagnostics(category) {
+  if (category) {
+    for (const [id, diagnostic] of diagnostics) {
+      if (diagnostic.category === category) {
+        diagnostics.delete(id);
+      }
+    }
+  } else {
+    diagnostics.clear();
+  }
+
+  const panel = document.getElementById("observablehq-diagnostics");
+  if (panel) {
+    if (category) {
+      const items = panel.querySelectorAll("div");
+      items.forEach(item => {
+        const text = item.textContent || "";
+        if (text.includes(category)) {
+          item.remove();
+        }
+      });
+    } else {
+      panel.remove();
+    }
+  }
+}
+
 export function open({hash, eval: compile} = {}) {
   let opened = false;
   const socket = new WebSocket(
@@ -34,6 +218,14 @@ export function open({hash, eval: compile} = {}) {
       }
       case "reload": {
         location.reload();
+        break;
+      }
+      case "diagnostic": {
+        handleDiagnostic(message.diagnostic);
+        break;
+      }
+      case "clear": {
+        clearDiagnostics(message.category);
         break;
       }
       case "update": {

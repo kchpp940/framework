@@ -17,7 +17,32 @@ import {WebSocketServer} from "ws";
 import type {Config} from "./config.js";
 import {readConfig} from "./config.js";
 import {getDuckDBManifest} from "./duckdb.js";
-import {enoent, isEnoent, isHttpError, isSystemError} from "./error.js";
+import {
+  ConfigError,
+  DiagnosticError,
+  DependencyError,
+  HotReloadError,
+  ModuleLoadError,
+  PageError,
+  StyleInjectError,
+  enoent,
+  isDiagnosticError,
+  isEnoent,
+  isHttpError,
+  isSystemError
+} from "./error.js";
+import {
+  Diagnostic,
+  DiagnosticManager,
+  createConfigError,
+  createDependencyError,
+  createHotReloadError,
+  createModuleLoadError,
+  createPageError,
+  createStyleInjectError,
+  formatDiagnostic,
+  globalDiagnosticManager
+} from "./diagnostic.js";
 import {getClientPath} from "./files.js";
 import type {FileWatchers} from "./fileWatchers.js";
 import {isComment, isElement, isText, parseHtml, rewriteHtml} from "./html.js";
@@ -59,6 +84,7 @@ export class PreviewServer {
   private readonly _server: ReturnType<typeof createServer>;
   private readonly _socketServer: WebSocketServer;
   private readonly _verbose: boolean;
+  private readonly _diagnosticManager: DiagnosticManager;
 
   private constructor({
     config,
@@ -77,6 +103,7 @@ export class PreviewServer {
     this._root = root;
     this._origins = origins;
     this._verbose = verbose;
+    this._diagnosticManager = globalDiagnosticManager;
     this._server = server;
     this._server.on("request", this._handleRequest);
     this._socketServer = new WebSocketServer({server: this._server});
@@ -117,8 +144,32 @@ export class PreviewServer {
     return readConfig(this._config, this._root);
   }
 
+  private static isEnoent(error: unknown): error is Error & {code?: string} {
+    if (isEnoent(error)) return true;
+    if (isDiagnosticError(error) && error.cause && isEnoent(error.cause)) return true;
+    return false;
+  }
+
   _handleRequest: RequestListener = async (req, res) => {
-    const config = await this._readConfig();
+    let config: Config;
+    try {
+      config = await this._readConfig();
+    } catch (error) {
+      this._recordDiagnostic(createConfigError("配置加载失败", {
+        details: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : undefined,
+        location: {path: this._config}
+      }));
+      res.statusCode = 500;
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      res.end(JSON.stringify({
+        error: error instanceof Error ? error.message : "配置加载失败",
+        category: "config",
+        suggestion: "检查 observablehq.config.ts 配置文件"
+      }));
+      return;
+    }
+
     const {root, loaders, duckdb} = config;
     if (this._verbose) console.log(faint(req.method!), req.url);
     const url = new URL(req.url!, "http://localhost");
@@ -142,37 +193,65 @@ export class PreviewServer {
             : {};
         end(req, res, await rollupClient(path, root, pathname, options), "text/javascript");
       } else if (pathname.startsWith("/_observablehq/") && pathname.endsWith(".css")) {
-        const path = getClientPath(pathname.slice("/_observablehq/".length));
-        end(req, res, await bundleStyles({path}), "text/css");
+        try {
+          const path = getClientPath(pathname.slice("/_observablehq/".length));
+          end(req, res, await bundleStyles({path}), "text/css");
+        } catch (error) {
+          throw StyleInjectError.fromError(error as Error, {
+            category: "style-inject",
+            location: {path: pathname}
+          });
+        }
       } else if (pathname.startsWith("/_node/") || pathname.startsWith("/_jsr/") || pathname.startsWith("/_duckdb/")) {
         send(req, pathname, {root: join(root, ".observablehq", "cache")}).pipe(res);
       } else if (pathname.startsWith("/_npm/")) {
-        await populateNpmCache(root, pathname);
+        try {
+          await populateNpmCache(root, pathname);
+        } catch (error) {
+          throw DependencyError.fromError(error as Error, {
+            category: "dependency",
+            location: {path: pathname}
+          });
+        }
         send(req, pathname, {root: join(root, ".observablehq", "cache")}).pipe(res);
       } else if (pathname.startsWith("/_import/")) {
         const path = pathname.slice("/_import".length);
         if (pathname.endsWith(".css")) {
           const module = route(root, path.slice(0, -".css".length), [".css"]);
           if (module) {
-            const sourcePath = join(root, path);
-            await access(sourcePath, constants.R_OK);
-            end(req, res, await bundleStyles({path: sourcePath}), "text/css");
-            return;
+            try {
+              const sourcePath = join(root, path);
+              await access(sourcePath, constants.R_OK);
+              end(req, res, await bundleStyles({path: sourcePath}), "text/css");
+              return;
+            } catch (error) {
+              throw StyleInjectError.fromError(error as Error, {
+                category: "style-inject",
+                location: {path}
+              });
+            }
           }
         } else if (pathname.endsWith(".js")) {
           const module = findModule(root, path);
           if (module) {
-            const input = await readJavaScript(join(root, module.path));
-            const output = await transpileModule(input, {
-              root,
-              path,
-              params: module.params,
-              resolveImport: loaders.getModuleResolver(path),
-              resolveFile: (name) => loaders.resolveFilePath(resolvePath(path, name)),
-              resolveFileInfo: (name) => loaders.getSourceInfo(resolvePath(path, name))
-            });
-            end(req, res, output, "text/javascript");
-            return;
+            try {
+              const input = await readJavaScript(join(root, module.path));
+              const output = await transpileModule(input, {
+                root,
+                path,
+                params: module.params,
+                resolveImport: loaders.getModuleResolver(path),
+                resolveFile: (name) => loaders.resolveFilePath(resolvePath(path, name)),
+                resolveFileInfo: (name) => loaders.getSourceInfo(resolvePath(path, name))
+              });
+              end(req, res, output, "text/javascript");
+              return;
+            } catch (error) {
+              throw ModuleLoadError.fromError(error as Error, {
+                category: "module-load",
+                location: {path}
+              });
+            }
           }
         }
         throw enoent(path);
@@ -202,7 +281,10 @@ export class PreviewServer {
             end(req, res, await renderModule(root, pathname), "text/javascript");
             return;
           } catch (error) {
-            if (!isEnoent(error)) throw error;
+            if (!isEnoent(error)) throw ModuleLoadError.fromError(error as Error, {
+              category: "module-load",
+              location: {path: pathname}
+            });
           }
         }
 
@@ -215,18 +297,27 @@ export class PreviewServer {
         // Lastly, serve the corresponding Markdown file, if it exists.
         // Anything else should 404; static files should be matched above.
         const options = {...config, path: pathname, preview: true};
-        const parse = await loaders.loadPage(pathname, options);
-        end(req, res, await renderPage(parse, options), "text/html");
+        try {
+          const parse = await loaders.loadPage(pathname, options);
+          end(req, res, await renderPage(parse, options), "text/html");
+        } catch (error) {
+          throw PageError.fromError(error as Error, {
+            category: "page",
+            location: {path: pathname}
+          });
+        }
       }
     } catch (error) {
-      if (isEnoent(error)) {
+      const diagnostic = this._handleError(error);
+      
+      if (PreviewServer.isEnoent(error)) {
         res.statusCode = 404;
       } else if (isHttpError(error)) {
         res.statusCode = error.statusCode;
       } else {
         res.statusCode = 500;
-        console.error(error);
       }
+      
       if (req.method === "GET" && res.statusCode === 404) {
         if (req.url?.startsWith("/_file/") || req.url?.startsWith("/_import/")) {
           res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -243,10 +334,89 @@ export class PreviewServer {
           // ignore secondary error (e.g., no 404.md); show the original 404
         }
       }
-      res.setHeader("Content-Type", "text/plain; charset=utf-8");
-      res.end(error instanceof Error ? error.message : "Oops, an error occurred");
+
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      res.end(JSON.stringify({
+        error: error instanceof Error ? error.message : "Oops, an error occurred",
+        ...diagnostic
+      }));
     }
   };
+
+  private static getDefaultSuggestion(category: string): string {
+    switch (category) {
+      case "config":
+        return "检查 observablehq.config.ts 配置文件";
+      case "dependency":
+        return "检查 package.json 中的依赖配置，运行 npm install 确保所有依赖已安装";
+      case "page":
+        return "检查页面代码语法和引用是否正确";
+      case "runtime":
+        return "检查代码运行时逻辑和变量引用";
+      case "startup":
+        return "检查配置文件是否正确，必要时查看文档";
+      case "hot-reload":
+        return "保存文件后检查代码是否有语法错误";
+      case "module-load":
+        return "检查模块路径和导入语句是否正确";
+      case "style-inject":
+        return "检查样式文件路径和 CSS 语法是否正确";
+      default:
+        return "请检查代码是否有问题";
+    }
+  }
+
+  private _handleError(error: unknown): {category: string; suggestion: string; details?: string} {
+    if (isDiagnosticError(error)) {
+      const suggestion = error.diagnostic.suggestion || 
+        PreviewServer.getDefaultSuggestion(error.diagnostic.category);
+      
+      this._recordDiagnostic({
+        id: `diag-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        category: error.diagnostic.category,
+        severity: "error",
+        message: error.message,
+        location: error.diagnostic.location,
+        suggestion,
+        details: error.diagnostic.details || error.message,
+        stack: error.stack
+      });
+      return {
+        category: error.diagnostic.category,
+        suggestion,
+        details: error.diagnostic.details || error.message
+      };
+    }
+
+    if (error instanceof Error) {
+      this._recordDiagnostic(createModuleLoadError(error.message, {
+        details: error.message,
+        stack: error.stack
+      }));
+      return {
+        category: "runtime",
+        suggestion: "检查代码运行时逻辑和变量引用",
+        details: error.message
+      };
+    }
+
+    this._recordDiagnostic(createModuleLoadError("未知错误", {
+      details: String(error)
+    }));
+    return {
+      category: "runtime",
+      suggestion: "检查代码运行时逻辑和变量引用",
+      details: String(error)
+    };
+  }
+
+  private _recordDiagnostic(diagnostic: Omit<Diagnostic, "timestamp">): Diagnostic {
+    const fullDiagnostic = this._diagnosticManager.add(diagnostic);
+    if (this._verbose) {
+      console.error(formatDiagnostic(fullDiagnostic));
+    }
+    return fullDiagnostic;
+  }
 
   _handleConnection = (socket: WebSocket, req: IncomingMessage) => {
     if (req.url === "/_observablehq") {
@@ -332,8 +502,18 @@ function handleWatch(socket: WebSocket, req: IncomingMessage, configPromise: Pro
           loaderWatcher = loaders.watchPage(path, (event) => watcher(event));
         } catch (error) {
           if (!isEnoent(error)) throw error;
-          console.error(`file no longer exists: ${path}`);
-          socket.terminate();
+          const diagnostic = globalDiagnosticManager.add(createHotReloadError("文件已移除", {
+            details: error instanceof Error ? error.message : String(error),
+            stack: error instanceof Error ? error.stack : undefined,
+            location: {path}
+          }));
+          send({
+            type: "diagnostic",
+            diagnostic: {
+              ...diagnostic,
+              stack: process.env.NODE_ENV === "development" ? diagnostic.stack : undefined
+            }
+          });
           return;
         }
         watcher("change");
@@ -344,8 +524,27 @@ function handleWatch(socket: WebSocket, req: IncomingMessage, configPromise: Pro
         try {
           page = await loaders.loadPage(path, {path, ...config});
         } catch (error) {
-          console.error(error);
-          socket.terminate();
+          const diagnosticError = HotReloadError.fromError(error as Error, {
+            category: "hot-reload",
+            location: {path}
+          });
+          const diagnostic = globalDiagnosticManager.add({
+            id: `diag-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            category: diagnosticError.diagnostic.category,
+            severity: "error",
+            message: diagnosticError.message,
+            location: diagnosticError.diagnostic.location,
+            suggestion: diagnosticError.diagnostic.suggestion,
+            details: diagnosticError.diagnostic.details,
+            stack: diagnosticError.stack
+          });
+          send({
+            type: "diagnostic",
+            diagnostic: {
+              ...diagnostic,
+              stack: process.env.NODE_ENV === "development" ? diagnostic.stack : undefined
+            }
+          });
           return;
         }
         // delay to avoid a possibly-empty file
@@ -361,7 +560,35 @@ function handleWatch(socket: WebSocket, req: IncomingMessage, configPromise: Pro
           clearTimeout(emptyTimeout);
           emptyTimeout = null;
         }
-        const resolvers = await getResolvers(page, {path, ...config});
+        
+        let resolvers: Resolvers;
+        try {
+          resolvers = await getResolvers(page, {path, ...config});
+        } catch (error) {
+          const diagnosticError = HotReloadError.fromError(error as Error, {
+            category: "hot-reload",
+            location: {path}
+          });
+          const diagnostic = globalDiagnosticManager.add({
+            id: `diag-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            category: diagnosticError.diagnostic.category,
+            severity: "error",
+            message: diagnosticError.message,
+            location: diagnosticError.diagnostic.location,
+            suggestion: diagnosticError.diagnostic.suggestion,
+            details: diagnosticError.diagnostic.details,
+            stack: diagnosticError.stack
+          });
+          send({
+            type: "diagnostic",
+            diagnostic: {
+              ...diagnostic,
+              stack: process.env.NODE_ENV === "development" ? diagnostic.stack : undefined
+            }
+          });
+          return;
+        }
+        
         if (hash === resolvers.hash) break;
         const previousHash = hash!;
         const previousHtml = html!;
@@ -370,8 +597,35 @@ function handleWatch(socket: WebSocket, req: IncomingMessage, configPromise: Pro
         const previousTables = tables!;
         const previousStylesheets = stylesheets!;
         hash = resolvers.hash;
-        html = getHtml(page, resolvers);
-        code = getCode(page, resolvers);
+        
+        try {
+          html = getHtml(page, resolvers);
+          code = getCode(page, resolvers);
+        } catch (error) {
+          const diagnosticError = PageError.fromError(error as Error, {
+            category: "page",
+            location: {path}
+          });
+          const diagnostic = globalDiagnosticManager.add({
+            id: `diag-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            category: diagnosticError.diagnostic.category,
+            severity: "error",
+            message: diagnosticError.message,
+            location: diagnosticError.diagnostic.location,
+            suggestion: diagnosticError.diagnostic.suggestion,
+            details: diagnosticError.diagnostic.details,
+            stack: diagnosticError.stack
+          });
+          send({
+            type: "diagnostic",
+            diagnostic: {
+              ...diagnostic,
+              stack: process.env.NODE_ENV === "development" ? diagnostic.stack : undefined
+            }
+          });
+          return;
+        }
+        
         files = getFiles(resolvers);
         tables = getTables(page);
         stylesheets = Array.from(resolvers.stylesheets, resolvers.resolveStylesheet);
