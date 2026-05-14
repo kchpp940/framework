@@ -40,6 +40,9 @@
     "test:format": "concurrently yarn:test:lint yarn:test:prettier yarn:test:tsc",
     "observable": "tsx --no-warnings=ExperimentalWarning ./src/bin/observable.ts",
     "test:stdlib-check": "node scripts/stdlib-check.mjs",
+    "test:examples-check": "node scripts/examples-build-check.mjs",
+    "test:docs-check": "node scripts/docs-code-blocks-check.mjs",
+    "test:docs-examples": "node scripts/docs-examples-validate.mjs",
     "prepublishOnly": "yarn build && yarn test:stdlib-check"
   },
   "c8": {
